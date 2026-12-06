@@ -21,10 +21,10 @@
 <nav><a href="{resolve('/')}">← Canzoniere</a></nav>
 <h1>Impara la chitarra</h1>
 <p class="intro">
-	Tutto quello che serve per iniziare ad accompagnare i canti: com'è fatta la chitarra, come si
-	leggono i diagrammi, come sono costruiti gli accordi, a cosa serve il capotasto e come si tiene
-	il ritmo. Diverse parti si possono toccare e ascoltare: il suono viene generato dal telefono,
-	quindi funziona anche senza rete.
+	Tutto quello che serve per iniziare ad accompagnare le canzoni: com'è fatta la chitarra, come si
+	leggono i diagrammi, come sono costruiti gli accordi, a cosa serve il capotasto mobile e come si tiene
+	il ritmo. Molti esempi puoi toccarli e sentirli suonare: i suoni li crea il telefono, quindi
+	li senti anche senza rete.
 </p>
 
 <h2>La chitarra e le corde</h2>
@@ -36,50 +36,52 @@
 			allentano le corde per accordarle.
 		</li>
 		<li>
-			<strong>Manico e tasti</strong>: le barrette metalliche dividono il manico in tasti. Premere
-			una corda in un tasto la accorcia e alza la nota.
+			<strong>Manico e tasti</strong>: le barrette metalliche dividono il manico in tasti. Se premi
+			una corda su un tasto, la accorci e la nota sale.
 		</li>
 		<li>
-			<strong>Capotasto</strong>: la barretta bianca dove finisce il manico e iniziano le corde. Una
+			<strong>Capotasto</strong>: il listello bianco dove finisce il manico e iniziano le corde. Una
 			corda suonata senza premere niente si dice <em>a vuoto</em>.
 		</li>
 		<li>
-			<strong>Cassa e ponte</strong>: la cassa amplifica il suono, il ponte tiene ferme le corde
-			dall'altro lato.
+			<strong>Cassa e ponte</strong>: la cassa amplifica il suono, il ponte fissa le corde
+			all'altra estremità.
 		</li>
 	</ul>
 	<p>
-		Le corde sono 6 e si contano dal basso musicale: la 6ª è la più grossa (quella in alto quando
-		suoni), la 1ª è la più sottile. Accordate da 6ª a 1ª danno:
+		Le corde sono sei: la 1ª è la più sottile, la 6ª la più grossa (quella in alto quando suoni).
+		Dalla 6ª alla 1ª, le corde accordate danno queste note:
 	</p>
 	<p class="tuning">
 		<span>Mi</span><span>La</span><span>Re</span><span>Sol</span><span>Si</span><span>Mi</span>
 	</p>
 	<p class="hint">
 		La 6ª e la 1ª sono entrambe Mi: quella grossa si chiama «Mi basso», quella sottile «Mi
-		cantino». Per accordarti usa un accordatore (ce ne sono tanti gratis per telefono): all'inizio
+		cantino». Per accordare la chitarra usa un accordatore (ci sono molte app gratuite per il telefono): all'inizio
 		è la cosa più semplice e sicura.
 	</p>
 </div>
 
-<h2>Come si tiene</h2>
+<h2>Come si tiene la chitarra</h2>
 <div class="card">
 	<ul>
 		<li>
-			Siediti in avanti sulla sedia, schiena diritta, chitarra appoggiata sulla gamba del lato della
-			mano che pizzica. La cassa sta contro la pancia, il manico punta un po' in alto.
+			Siediti sul bordo della sedia con la schiena dritta e appoggia la chitarra sulla gamba dalla
+			parte della mano che suona le corde. La cassa poggia contro il busto e il manico punta un po'
+			verso l'alto.
 		</li>
 		<li>
-			La mano che preme non regge la chitarra: se togli il braccio destro lo strumento deve restare
-			su da solo. Se scivola, la sinistra si irrigidisce e gli accordi non suonano.
+			La mano che preme le corde non regge la chitarra: anche se togli la mano, lo strumento deve restare
+			in posizione da solo. Se scivola, la mano sinistra si irrigidisce e gli accordi non suonano
+			puliti.
 		</li>
 		<li>
 			<strong>Pollice</strong> dietro il manico, più o meno in mezzo, non aggrappato sopra il bordo.
-			Le altre dita arrivano curve sulle corde, con l'unghia corta.
+			Le altre dita, ben arcuate, premono le corde con la punta: per questo servono unghie corte.
 		</li>
 		<li>
-			<strong>Polso</strong> in fuori e non piegato all'estremo: se fa male, quasi sempre è il polso
-			troppo storto o la spalla tirata su.
+			<strong>Polso</strong> in fuori, ma non piegato all'estremo: se senti dolore, quasi sempre il polso è
+			troppo storto o la spalla è sollevata.
 		</li>
 	</ul>
 	<p class="hint">
@@ -88,16 +90,16 @@
 	</p>
 </div>
 
-<h2>Accordarsi a orecchio</h2>
+<h2>Accordare a orecchio</h2>
 <div class="card">
 	<p>
 		Con l'accordatore è tutto più semplice, ma capita di non averlo. Tocca una corda qui sotto per
-		sentire la sua nota e confrontarla con la tua:
+		sentire la nota che deve dare e confrontarla con quella della tua chitarra:
 	</p>
 	<StringTuner />
 	<p>
-		Se hai almeno una corda giusta puoi accordare le altre da sola, col <strong>trucco del 5º
-		tasto</strong>: la corda premuta al 5º tasto dà la stessa nota della corda più sottile accanto,
+		Se almeno una corda è accordata, puoi accordare le altre con il <strong>trucco del 5º
+		tasto</strong>: una corda premuta al 5º tasto dà la stessa nota della corda accanto, più sottile,
 		suonata a vuoto. Vale per tutte le coppie tranne una:
 	</p>
 	<ul>
@@ -109,8 +111,8 @@
 	</ul>
 	<p class="hint">
 		Suona le due corde una dopo l'altra e gira la meccanica di quella da accordare finché il
-		«battimento», quel pulsare che senti quando due note sono vicine ma non uguali, sparisce. Tira
-		sempre da sotto: se sei troppo alto, scendi e risali.
+		«battimento», quel pulsare che senti quando due note sono vicine ma non uguali, sparisce. Raggiungi
+		la nota giusta sempre tendendo la corda: se la superi, allentala un po' e poi torna su.
 	</p>
 </div>
 
@@ -127,10 +129,13 @@
 			</li>
 			<li>Le linee orizzontali sono le barrette: lo spazio tra due barrette è un tasto.</li>
 			<li>
-				I pallini dicono dove premere; il numero dentro è il dito: 1 indice, 2 medio, 3 anulare, 4
+				I pallini segnano dove premere; il numero dentro indica il dito: 1 indice, 2 medio, 3 anulare, 4
 				mignolo.
 			</li>
-			<li>Un cerchietto sopra la corda = suonala a vuoto. Una ✕ = non suonarla.</li>
+			<li>
+				Un cerchietto sopra una corda vuol dire che va suonata a vuoto; una ✕ vuol dire che non va
+				suonata.
+			</li>
 			<li>
 				Se accanto al diagramma c'è un numero, la griglia non parte dal capotasto ma da quel
 				tasto.
@@ -138,9 +143,9 @@
 		</ul>
 	</div>
 	<p class="hint">
-		Premi con la punta delle dita, vicino alla barretta verso il corpo della chitarra, e tieni il
-		pollice dietro il manico. All'inizio i polpastrelli fanno male: è normale e passa in pochi
-		giorni.
+		Premi le corde con la punta delle dita, vicino alla barretta, dalla parte della cassa, e tieni il
+		pollice dietro il manico. All'inizio i polpastrelli fanno male: è normale, e il dolore passa
+		in pochi giorni.
 	</p>
 </div>
 
@@ -148,7 +153,7 @@
 <div class="card">
 	<p>
 		Le note sono 12 e poi si ripetono. La distanza tra una e la successiva si chiama
-		<em>semitono</em>, e sulla chitarra un semitono = un tasto:
+		<em>semitono</em>, e sulla chitarra un semitono corrisponde a un tasto:
 	</p>
 	<p class="notes">
 		{#each NOTES as n (n)}<span class:alt={n.includes('#')}>{n}</span>{/each}
@@ -169,7 +174,7 @@
 	<FretboardMap interactive />
 	<p class="hint">
 		Dopo 12 tasti le note ricominciano: al 12º tasto ogni corda ridà la sua nota a vuoto, un'ottava
-		sopra. Prova a cercare lo stesso nome su corde diverse: il La della 5ª a vuoto lo ritrovi sulla
+		sopra. Prova a cercare la stessa nota su corde diverse: il La della 5ª a vuoto lo ritrovi sulla
 		3ª al 2º tasto, ed è per questo che lo stesso accordo si può fare in più punti del manico.
 	</p>
 </div>
@@ -177,29 +182,24 @@
 <h2>Da dove nascono gli accordi</h2>
 <div class="card">
 	<p>
-		Un accordo è un gruppo di note suonate insieme, e non è una forma da imparare a memoria: è il
-		modo più comodo di raccogliere sotto le dita le note che servono. Quelli delle canzoni sono
-		quasi tutti <em>triadi</em>: tre note scelte così, partendo dalla nota che dà il nome
+		Un accordo è un gruppo di note suonate insieme. La sua forma non va imparata a memoria come
+		un disegno: è solo il modo più comodo di avere sotto le dita le note che servono. Gli accordi
+		delle canzoni sono quasi tutti <em>triadi</em>: tre note scelte così, partendo dalla nota che dà il nome
 		all'accordo (la <em>fondamentale</em>):
 	</p>
 	<ul>
 		<li>
-			<strong>Accordo maggiore</strong>
-			: fondamentale + 4 semitoni (
-			<em>terza maggiore</em>
-			) + altri 3 (
-			<em>quinta</em>
-			). Do = Do Mi Sol. Suona aperto, allegro.
+			<strong>Accordo maggiore</strong>: fondamentale + 4 semitoni (<em>terza maggiore</em>) + altri 3
+			(<em>quinta</em>). Do = Do Mi Sol. Suona luminoso, allegro.
 		</li>
 		<li>
-			<strong>Accordo minore</strong>
-			: fondamentale + 3 semitoni (
-			<em>terza minore</em>
-			) + altri 4. Dom = Do Mi♭ Sol, dove Mi♭ è il tasto che nella lista sopra si chiama Re#. Suona più malinconico.
+			<strong>Accordo minore</strong>: fondamentale + 3 semitoni (<em>terza minore</em>) + altri 4.
+			Dom = Do Mi♭ Sol, dove Mi♭ è la nota che nell'elenco qui sopra si chiama Re#. Suona più
+			malinconico.
 		</li>
 	</ul>
 	<p>
-		Cambia una sola nota, ma il carattere cambia tutto. Si vede anche sulla chitarra: tra Mi e Mi
+		Cambia una sola nota, ma il carattere cambia del tutto. Si vede anche sulla chitarra: tra Mi e Mi
 		minore la differenza è un dito.
 	</p>
 	<div class="row diagrams">
@@ -224,7 +224,7 @@
 <div class="card">
 	<p>
 		Alla triade si può aggiungere una quarta nota, e quasi tutte le sigle strane del canzoniere
-		nascono da lì. Le tre che incontri più spesso:
+		nascono da lì. Le tre sigle che incontri più spesso:
 	</p>
 	<ul>
 		<li>
@@ -232,8 +232,8 @@
 			Crea attesa e spinge verso l'accordo successivo.
 		</li>
 		<li>
-			<strong>La settima maggiore</strong> (Domaj7): un semitono più su, 11 dalla fondamentale.
-			Suona morbida e sospesa, senza spingere da nessuna parte.
+			<strong>La settima maggiore</strong> (Domaj7): un semitono più su, cioè 11 semitoni sopra la fondamentale.
+			Suona morbida e sognante, senza spingere da nessuna parte.
 		</li>
 		<li>
 			<strong>Il sus4</strong> (Resus4): la terza sale di un semitono e diventa quarta. L'accordo
@@ -241,19 +241,18 @@
 		</li>
 	</ul>
 	<p>
-		Prendi il 
-		<strong>Lam</strong>
-		, cioè La Do Mi. La settima di La è il Sol, e sulla chitarra ce l'hai già sotto le dita: la 3ª corda a vuoto 
-		<em>è</em>
-		un Sol. Nel Lam quella corda è premuta al 2º tasto e suona un La, che raddoppia la fondamentale. Nella posizione di Lam7 qui sotto il Sol arriva invece dalla 1ª corda, al 3º tasto.
+		Prendi il <strong>Lam</strong>, cioè La Do Mi. La settima di La è il Sol, e sulla chitarra ce l'hai
+		già sotto le dita: la 3ª corda a vuoto <em>è</em> un Sol. Nel Lam quella corda è premuta al 2º
+		tasto e suona un La, che raddoppia la fondamentale. Nella posizione di Lam7 qui sotto il Sol
+		arriva invece dalla 1ª corda, al 3º tasto.
 	</p>
 	<p>
-		Scegli la fondamentale, il tipo di accordo e cosa aggiungere: sotto vedi quale dito si sposta,
-		che nota produce e che ruolo ha nell'accordo.
+		Scegli la fondamentale, il tipo di accordo e cosa aggiungere: qui sotto vedi quale dito si
+		sposta, quale nota ottieni e che ruolo ha nell'accordo.
 	</p>
 	<ChordBuilder />
 	<p class="hint">
-		Le posizioni sono quelle stampate sul canzoniere. Lo stesso accordo si può fare anche altrove
+		Le posizioni sono quelle stampate nel canzoniere. Lo stesso accordo si può fare anche altrove
 		sul manico: quello che conta è che ci siano le note giuste, non che ci sia quella forma.
 	</p>
 </div>
@@ -262,13 +261,13 @@
 <div class="card">
 	<p>
 		Suonare un accordo è facile, cambiarlo a tempo è la parte difficile. Il trucco è non smontare la
-		mano ogni volta: quasi sempre uno o due dita stanno già dove servono anche nell'accordo
-		successivo, e restano giù come cardine mentre le altre si spostano.
+		mano ogni volta: quasi sempre un dito o due sono già dove servono anche nell'accordo
+		successivo, e restano giù a fare da perno mentre le altre dita si spostano.
 	</p>
 	<ChordChange />
 	<p class="hint">
 		Esercizio: due accordi, quattro pennate ciascuno, senza fermarsi mai. Se il cambio arriva in
-		ritardo rallenta il tempo, non le dita. Meglio un passaggio lento e pulito che uno veloce e
+		ritardo, rallenta il tempo, non le dita. Meglio un passaggio lento e pulito che uno veloce e
 		sporco.
 	</p>
 </div>
@@ -282,12 +281,13 @@
 		<div>
 			<p>
 				Nel barrè l'indice si stende su tutte le corde e le preme insieme sullo stesso tasto,
-				facendo da capotasto mobile; le altre dita formano l'accordo davanti. Il Fa qui accanto è
+				facendo da capotasto mobile; le altre dita formano l'accordo nei tasti più avanti. Il Fa qui accanto è
 				il primo che si incontra: un Mi spostato avanti di un tasto, con l'indice steso sul 1º.
 			</p>
 			<p class="hint">
-				È l'ostacolo classico dei principianti: servono giorni (o settimane) di pratica. Tienilo
-				per dopo, e intanto guarda la sezione sul capotasto: spesso permette di evitarlo.
+				È l'ostacolo classico dei principianti: servono giorni (o settimane) di pratica. Lascialo
+				per dopo e intanto leggi la sezione sul capotasto mobile: spesso il capo permette di
+				evitare il barrè.
 			</p>
 		</div>
 	</div>
@@ -296,15 +296,15 @@
 <h2>Il capotasto mobile (capo)</h2>
 <div class="card">
 	<p>
-		Il capotasto mobile è una pinza che si aggancia al manico e preme tutte le corde su un tasto:
-		da lì in poi è come se la chitarra ricominciasse. Le diteggiature restano le stesse, ma ogni
-		tasto di capo alza il suono di un semitono.
+		Il capotasto mobile è un morsetto che si aggancia al manico e preme tutte le corde sullo stesso tasto:
+		è come se il manico cominciasse da lì. Le posizioni delle dita restano le stesse, ma ogni
+		tasto che sali con il capo alza il suono di un semitono.
 	</p>
 	<p>Serve a due cose:</p>
 	<ul>
 		<li>
-			<strong>Cambiare tonalità senza cambiare accordi</strong>: se un canto è troppo basso o
-			troppo alto per le voci, sposti il capo e continui a suonare le stesse posizioni.
+			<strong>Cambiare tonalità senza cambiare posizioni</strong>: se una canzone è troppo bassa o
+			troppo alta per le voci, sposti il capo e continui a suonare le stesse posizioni.
 		</li>
 		<li>
 			<strong>Evitare gli accordi difficili</strong>: con il capo al posto giusto molti barrè
@@ -320,13 +320,13 @@
 					class:on={capo === f}
 					onclick={() => capo = f}
 					aria-pressed={capo === f}
-				>{f === 0 ? 'no' : f}</button>
+				>{f === 0 ? 'senza' : f}</button>
 			{/each}
 		</div>
-		<div class="capo-table" role="table" aria-label="Effetto del capotasto sugli accordi">
+		<div class="capo-table" role="table" aria-label="Effetto del capo sugli accordi">
 			<div class="capo-row head" role="row">
-				<span role="columnheader">Diteggiatura</span>
-				<span role="columnheader">Si sente</span>
+				<span role="columnheader">Posizione</span>
+				<span role="columnheader">Suona come</span>
 			</div>
 			{#each CAPO_SHAPES as s (s)}
 				<div class="capo-row" role="row">
@@ -340,9 +340,9 @@
 		</p>
 	</div>
 	<p>
-		Di solito però il problema arriva dall'altra parte: sai che accordo ti serve e vuoi evitare il
-		barrè. Scegli l'accordo e la pagina cerca un tasto di capo che lo trasformi in una posizione
-		aperta:
+		Di solito però il problema si presenta al contrario: sai che accordo ti serve e vuoi evitare il
+		barrè. Scegli l'accordo e qui sotto trovi il tasto dove mettere il capo per suonarlo in
+		posizione aperta:
 	</p>
 	<CapoFinder />
 </div>
@@ -354,20 +354,20 @@
 		pollice. Il segreto è che il braccio continua a oscillare come un pendolo, sempre a tempo: per
 		saltare una pennata basta non toccare le corde, senza fermare il movimento.
 	</p>
-	<p>Due ritmi che accompagnano quasi tutto il canzoniere:</p>
+	<p>Due ritmi che vanno bene per quasi tutto il canzoniere:</p>
 	<ul>
 		<li>
 			<strong>Base</strong>: solo pennate in giù, una per battito: <span class="strum">↓ ↓ ↓ ↓</span>
 		</li>
 		<li>
-			<strong>Il classico</strong>: <span class="strum">↓ ↓↑ ↑↓↑</span>, da dire mentre suoni:
-			«giù, giù-su, su-giù-su».
+			<strong>Il classico</strong>: <span class="strum">↓ ↓↑ ↑↓↑</span>. Mentre suoni,
+			ripeti «giù, giù-su, su-giù-su».
 		</li>
 	</ul>
 	<p>Prova a tempo: scegli il ritmo, l'accordo e la velocità, poi segui la freccia accesa.</p>
 	<StrumTrainer />
 	<p class="hint">
-		Prima di tutto questo: tieni un accordo solo e dai le pennate a tempo con il canto. Poi aggiungi il
+		Per cominciare, tieni un solo accordo e dai le pennate a tempo con la canzone. Poi aggiungi il
 		cambio di accordo, all'inizio rallentando senza fermarti mai.
 	</p>
 </div>
@@ -375,24 +375,24 @@
 <h2>Perché quegli accordi e non altri</h2>
 <div class="card">
 	<p>
-		Un canto non pesca accordi a caso: ne usa un gruppetto che sta bene insieme, quello della sua
-		<em>tonalità</em>. La tonalità prende il nome dall'accordo su cui il canto si appoggia e finisce,
-		e gli altri accordi sono i suoi vicini di casa. Tre giri coprono buona parte del canzoniere:
+		Una canzone non pesca accordi a caso: ne usa un gruppetto che sta bene insieme, quello della sua
+		<em>tonalità</em>. La tonalità prende il nome dall'accordo su cui la canzone si appoggia e finisce,
+		e gli altri accordi sono i suoi vicini di casa. Tre tonalità coprono buona parte del canzoniere:
 	</p>
 	<ul>
 		<li><strong>Tonalità di Do</strong>: Do, Fa, Sol, Lam. Il giro classico è Do Sol Lam Fa.</li>
 		<li><strong>Tonalità di Sol</strong>: Sol, Do, Re, Mim. Giro: Sol Re Mim Do.</li>
-		<li><strong>Tonalità di Lam</strong> (malinconica): Lam, Rem, Mi o Mi7, Fa, Sol.</li>
+		<li><strong>Tonalità di La minore</strong> (malinconica): Lam, Rem, Mi o Mi7, Fa, Sol.</li>
 	</ul>
 	<p>
-		Da qui nascono due cose che vedi in giro per il canzoniere. La prima: l'accordo che «chiama» il
-		ritorno a casa è quello con la settima (Sol7 in Do, Re7 in Sol, Mi7 in Lam), ed è per questo che
-		lo trovi quasi sempre in fondo alla strofa. La seconda: se un canto è in una tonalità scomoda,
-		non serve cambiare accordi uno per uno, basta spostare tutto della stessa quantità, che è
-		esattamente quello che fanno il capotasto e il tasto di trasporto del canzoniere.
+		Da qui nascono due cose che trovi spesso nel canzoniere. La prima: l'accordo che «chiama» il
+		ritorno a casa è quello con la settima (Sol7 in Do, Re7 in Sol, Mi7 in La minore), ed è per questo che
+		lo trovi quasi sempre in fondo alla strofa. La seconda: se una canzone è in una tonalità scomoda,
+		basta spostare tutti gli accordi dello stesso numero di semitoni, senza ripensarli uno per uno: è
+		proprio quello che fanno il capotasto mobile e i pulsanti per trasportare.
 	</p>
 	<p class="hint">
-		Se non sai in che tonalità è un canto, guarda l'ultimo accordo: nove volte su dieci è quello che
+		Se non sai in che tonalità è una canzone, guarda l'ultimo accordo: nove volte su dieci è quello che
 		dà il nome alla tonalità.
 	</p>
 </div>
@@ -401,25 +401,25 @@
 <div class="card">
 	<ul>
 		<li>
-			L'accordo è scritto <strong>sopra la sillaba</strong> in cui va cambiato, non a inizio riga: il
-			cambio cade esattamente lì, mentre canti quella sillaba.
+			Ogni accordo è scritto <strong>sopra la sillaba</strong> su cui comincia, non a inizio riga: è
+			lì che passi a quell'accordo, mentre canti quella sillaba.
 		</li>
 
 		<li>Se un accordo resta lo stesso per due righe, non viene ripetuto: continui a suonare quello di prima.</li>
-		<li>Il ritornello è rientrato e marcato: torna più volte identico, quindi conviene impararlo per primo.</li>
+		<li>Il ritornello è rientrato ed evidenziato: torna più volte identico, quindi conviene impararlo per primo.</li>
 
 		<li>
-			Le sigle sono in notazione latina (Do, Re, Mi) come nel resto d'Italia; su internet trovi le stesse cose in notazione inglese (C, D, E).
+			Le sigle sono in notazione latina (Do, Re, Mi), quella che si usa in Italia; su internet trovi spesso gli stessi accordi in notazione anglosassone (C, D, E).
 		</li>
 	</ul>
 	<p>
-		Sull'app ogni canto ha i pulsanti per <strong>trasportare</strong> (spostare tutti gli accordi
+		Nell'app ogni canzone ha i pulsanti per <strong>trasportare</strong> (spostare tutti gli accordi
 		insieme, per adattarli alle voci), per <strong>semplificare</strong> (le settime e i sus
 		diventano accordi base) e per nascondere del tutto gli accordi quando ti serve solo il testo.
 	</p>
 	<p class="hint">
-		Trasporto e capotasto risolvono lo stesso problema in due modi: il trasporto cambia gli accordi
-		scritti, il capo li lascia uguali e sposta lo strumento.
+		Il trasporto e il capotasto mobile risolvono lo stesso problema in due modi: il trasporto cambia
+		gli accordi scritti, il capo li lascia uguali e alza il suono della chitarra.
 	</p>
 </div>
 
@@ -428,19 +428,20 @@
 	<ol>
 		<li>Accorda la chitarra (con un accordatore, o a orecchio col trucco del 5º tasto).</li>
 		<li>Impara 2 o 3 accordi aperti e falli suonare puliti, corda per corda.</li>
-		<li>Passa da un accordo all'altro lentamente, senza guardare il ritmo.</li>
-		<li>Aggiungi la pennata base e poi il ritmo «classico», col metronomo lento.</li>
-		<li>Scegli un canto con pochi accordi e suonalo tutto, anche piano.</li>
+		<li>Passa da un accordo all'altro lentamente, senza preoccuparti del ritmo.</li>
+		<li>Aggiungi il ritmo «Base» e poi il «classico», col metronomo lento.</li>
+		<li>Scegli una canzone con pochi accordi e suonala tutta, anche lentamente.</li>
 	</ol>
 	<p>
 		Per i punti 2 e 5 c'è una pagina fatta apposta: 
-		<a href={resolve(`accordi/`)}>Cosa posso suonare</a>
-		ti dice quali accordi conviene imparare prima, come mettere le dita e quali canti puoi già accompagnare con quelli che sai.
+		«<a href={resolve(`accordi/`)}>Cosa posso suonare</a>»
+		ti dice quali accordi conviene imparare prima, come mettere le dita e quali canzoni puoi già accompagnare con quelli che sai.
 	</p>
 	<p>
-		Mentre suoni, la 
-		<a href={resolve(`impostazioni/`)}>modalità studente</a>
-		porta questa pagina dentro i canti: gli accordi sopra le parole si toccano e si aprono sulla loro scheda, ogni canto dice quanto sei pronto e il pulsante «Studia» lo smonta in accordi, cambi e suonata finale.
+		Con la <a href={resolve(`impostazioni/`)}>modalità studente</a> attiva, quello che c'è in questa
+		pagina lo ritrovi dentro le canzoni: se tocchi un accordo sopra il testo, si apre la sua scheda; in
+		ogni canzone vedi quanti accordi ti restano da imparare, e «Studia» la divide in tre passi
+		(accordi, cambi e suonata finale).
 	</p>
 	<p class="hint">
 		Meglio 10 minuti tutti i giorni che un'ora una volta a settimana. E suona con gli altri appena

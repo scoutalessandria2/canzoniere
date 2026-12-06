@@ -107,9 +107,9 @@ func (s *server) handleSongEdit(w http.ResponseWriter, r *http.Request) {
 		s.serverError(w, "reading current file", err)
 		return
 	}
-	message := fmt.Sprintf("Aggiorna %s dal sito", title)
+	message := fmt.Sprintf("Aggiorna «%s» dal sito", title)
 	if sha == "" {
-		message = fmt.Sprintf("Aggiunge %s dal sito", title)
+		message = fmt.Sprintf("Aggiunge «%s» dal sito", title)
 	}
 	if err := s.gh.putFile(ctx, req.Path, branch, message, req.Content, sha); err != nil {
 		s.serverError(w, "committing file", err)
@@ -119,7 +119,7 @@ func (s *server) handleSongEdit(w http.ResponseWriter, r *http.Request) {
 	var body strings.Builder
 	body.WriteString("Modifica proposta dal sito.\n")
 	if author := strings.TrimSpace(req.Author); author != "" {
-		fmt.Fprintf(&body, "\n**Autore:** %s\n", author)
+		fmt.Fprintf(&body, "\n**Da:** %s\n", author)
 	}
 	if note := strings.TrimSpace(req.Note); note != "" {
 		fmt.Fprintf(&body, "\n**Nota:** %s\n", note)

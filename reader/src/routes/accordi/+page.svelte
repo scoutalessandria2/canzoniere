@@ -34,8 +34,8 @@
 <nav><a href="{resolve('/')}">← Canzoniere</a></nav>
 <h1>Cosa posso suonare</h1>
 <p class="intro">
-	Segna gli accordi che sai fare: il canzoniere ti dice quali canti puoi già accompagnare, quale
-	accordo conviene imparare dopo e come si mettono le dita per farlo.
+	Segna gli accordi che sai fare: qui sotto trovi quali canzoni puoi già accompagnare, quale
+	accordo conviene imparare dopo e dove mettere le dita per suonarlo.
 </p>
 
 <details class="guide">
@@ -47,14 +47,14 @@
 		<ul>
 			<li>Le linee verticali sono le 6 corde: a sinistra la 6ª (Mi basso, la più grossa), a destra la 1ª (Mi cantino, la più sottile).</li>
 			<li>Le linee orizzontali sono le barrette metalliche sul manico: lo spazio tra due barrette è un tasto.</li>
-			<li>I pallini pieni dicono dove premere; il numero dentro è il dito: 1 indice, 2 medio, 3 anulare, 4 mignolo.</li>
-			<li>Un cerchietto sopra la corda = suona la corda a vuoto, senza premere. Una ✕ = quella corda non va suonata.</li>
+			<li>I pallini pieni indicano dove premere, e il numero dentro indica quale dito usare: 1 indice, 2 medio, 3 anulare, 4 mignolo.</li>
+			<li>Un cerchietto sopra una corda vuol dire che va suonata a vuoto, senza premere; una ✕ vuol dire che non va suonata.</li>
 			<li>Se accanto al diagramma c'è un numero, la griglia parte da quel tasto invece che dal capotasto.</li>
 		</ul>
 	</div>
 	<p class="guide-tips">
-		Premi con la punta delle dita, vicino alla barretta verso il corpo della chitarra, e tieni il
-		pollice dietro il manico. All'inizio le dita fanno male: è normale, passa in pochi giorni.
+		Premi le corde con la punta delle dita, vicino alla barretta, dalla parte della cassa, e tieni il
+		pollice dietro il manico. All'inizio i polpastrelli fanno male: è normale, e il dolore passa in pochi giorni.
 	</p>
 </details>
 
@@ -66,7 +66,7 @@
 			class:on={known.includes(chord)}
 			onclick={() => toggle(chord)}
 			aria-pressed={known.includes(chord)}
-			title="{count} canti"
+			title="Usato in {count} {count === 1 ? 'canzone' : 'canzoni'}"
 		>
 			{chord}
 		</button>
@@ -75,12 +75,12 @@
 
 {#if known.length > 0}
 	{#if result.unlocks.length > 0}
-		<h2>Il prossimo accordo da imparare</h2>
+		<h2>Quale accordo imparare adesso</h2>
 		<div class="tutorials">
 			{#each result.unlocks.slice(0, 5) as u, i (u.chord)}
 				<ChordTutorialCard
 					chord={u.chord}
-					subtitle="sblocca {u.count} {u.count === 1 ? 'canto' : 'canti'}"
+					subtitle={u.count === 1 ? "rende suonabile un'altra canzone" : `rende suonabili altre ${u.count} canzoni`}
 					open={i === 0}
 					onLearned={() => toggle(u.chord)}
 				/>
@@ -103,10 +103,10 @@
 			{/each}
 		</ul>
 	{:else}
-		<p class="empty">Ancora nessuno: guarda qui sopra quale accordo ti sblocca di più.</p>
+		<p class="empty">Ancora nessuna canzone: guarda qui sopra quale accordo ti fa suonare più canzoni.</p>
 	{/if}
 
-	<h2>Quasi tuoi: manca un accordo ({result.almost.length})</h2>
+	<h2>Quasi suonabili: manca un accordo ({result.almost.length})</h2>
 	<ul class="songs">
 		{#each result.almost as { entry, missing } (entry.song.category + '/' + entry.song.slug)}
 			<li>
@@ -120,17 +120,22 @@
 		{/each}
 	</ul>
 
-	<p class="later">Più avanti: {result.later.length} canti con due o più accordi da imparare.</p>
+	{#if result.later.length > 0}
+		<p class="later">
+			Più avanti: {result.later.length === 1 ? 'una canzone' : `${result.later.length} canzoni`} con due o
+			più accordi da imparare.
+		</p>
+	{/if}
 {:else if ready}
 	<p class="empty">
-		Tocca gli accordi che conosci qui sopra. Non ne conosci ancora nessuno? Parti da questi: sono
+		Qui sopra tocca gli accordi che sai fare. Non ne sai fare ancora nessuno? Parti da questi: sono
 		i più usati in tutto il canzoniere.
 	</p>
 	<div class="tutorials">
 		{#each starters as s, i (s.chord)}
 			<ChordTutorialCard
 				chord={s.chord}
-				subtitle="usato in {s.count} {s.count === 1 ? 'canto' : 'canti'}"
+				subtitle="usato in {s.count} {s.count === 1 ? 'canzone' : 'canzoni'}"
 				open={i === 0}
 				onLearned={() => toggle(s.chord)}
 			/>

@@ -23,7 +23,8 @@ def event_section() -> str:
     events = []
     for txt in sorted((ROOT / "canzonieri").glob("*.txt")):
         name = txt.stem
-        display = name.replace("_", " ").title()
+        display = name.replace("_", " ")
+        display = display[:1].upper() + display[1:]
         events.append((name, display))
 
     if not events:
@@ -39,7 +40,7 @@ def event_section() -> str:
             <div class="wrap">
                 <p class="eyebrow">Per le occasioni</p>
                 <h2>Canzonieri per eventi</h2>
-                <p>Selezioni di canti pronte da stampare per uscite, campi e celebrazioni.</p>
+                <p>Selezioni di canzoni pronte da stampare per uscite, campi e celebrazioni.</p>
                 <ul class="event-grid">
 {items}
                 </ul>
@@ -49,7 +50,8 @@ def event_section() -> str:
 
 def main() -> None:
     now = datetime.datetime.now()
-    date = f"{now.day} {MESI[now.month - 1]} {now.year}"
+    day = "1°" if now.day == 1 else now.day
+    date = f"{day} {MESI[now.month - 1]} {now.year}"
     sha = os.environ.get("GITHUB_SHA", "")[:7]
 
     commit = (

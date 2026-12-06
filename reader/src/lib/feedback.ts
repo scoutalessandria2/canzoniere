@@ -30,19 +30,17 @@ export async function sendSuggestion(suggestion: Suggestion): Promise<string> {
 			body: JSON.stringify(suggestion)
 		});
 	} catch {
-		throw new Error('Impossibile raggiungere il servizio: controlla la connessione e riprova.');
+		throw new Error('Non riesco a inviare il suggerimento: controlla la connessione e riprova.');
 	}
 	if (!res.ok) {
-		let detail = '';
-		try {
-			detail = (await res.json()).error ?? '';
-		} catch {
-			// non-JSON error body: keep the generic message
-		}
+		// The backend's error text is English: the message is picked by status.
 		if (res.status === 429) {
 			throw new Error('Troppi invii ravvicinati: aspetta un minuto e riprova.');
 		}
-		throw new Error(detail || `Invio non riuscito (HTTP ${res.status}).`);
+		if (res.status === 403) {
+			throw new Error('Non ho potuto verificare che tu non sia un robot: ricarica la pagina e riprova.');
+		}
+		throw new Error(`Invio non riuscito (errore ${res.status}).`);
 	}
 	return ((await res.json()) as { issueUrl: string }).issueUrl;
 }

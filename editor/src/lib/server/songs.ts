@@ -77,19 +77,19 @@ export async function categoryExists(category: string): Promise<boolean> {
 
 export async function createCategory(name: string): Promise<void> {
 	if (!isValidCategoryName(name)) {
-		throw new Error('nome categoria non valido (usa lettere minuscole, numeri e _)');
+		throw new Error('Nome non valido: usa solo lettere minuscole senza accenti, numeri e trattini bassi (_).');
 	}
-	if (await categoryExists(name)) throw new Error(`la categoria "${name}" esiste già`);
+	if (await categoryExists(name)) throw new Error(`Esiste già una categoria «${name}».`);
 	await fs.mkdir(safeJoin(name));
 }
 
 export async function renameCategory(oldName: string, newName: string): Promise<void> {
 	if (!isValidCategoryName(newName)) {
-		throw new Error('nome categoria non valido (usa lettere minuscole, numeri e _)');
+		throw new Error('Nome non valido: usa solo lettere minuscole senza accenti, numeri e trattini bassi (_).');
 	}
-	if (!(await categoryExists(oldName))) throw new Error(`la categoria "${oldName}" non esiste`);
+	if (!(await categoryExists(oldName))) throw new Error(`La categoria «${oldName}» non esiste.`);
 	if (newName === oldName) return;
-	if (await categoryExists(newName)) throw new Error(`la categoria "${newName}" esiste già`);
+	if (await categoryExists(newName)) throw new Error(`Esiste già una categoria «${newName}».`);
 	await fs.rename(safeJoin(oldName), safeJoin(newName));
 	// the {tag:...} directive mirrors the category label: rewrite it in every song
 	await retagCategory(newName);
@@ -101,16 +101,18 @@ export async function renameCategory(oldName: string, newName: string): Promise<
 }
 
 export async function deleteCategory(name: string, targetCategory: string): Promise<void> {
-	if (!(await categoryExists(name))) throw new Error(`la categoria "${name}" non esiste`);
+	if (!(await categoryExists(name))) throw new Error(`La categoria «${name}» non esiste.`);
 	if (!(await categoryExists(targetCategory))) {
-		throw new Error(`la categoria di destinazione "${targetCategory}" non esiste`);
+		throw new Error(`La categoria «${targetCategory}» non esiste.`);
 	}
-	if (targetCategory === name) throw new Error('scegli una categoria di destinazione diversa');
+	if (targetCategory === name) throw new Error('Scegli una categoria diversa da quella che stai eliminando.');
 	const files = (await fs.readdir(safeJoin(name))).filter((f) => f.endsWith('.cho'));
 	// guard against name collisions before moving anything
 	for (const file of files) {
 		if (await songExists(targetCategory, file)) {
-			throw new Error(`${targetCategory}/${file} esiste già: rinomina o sposta prima quella canzone`);
+			throw new Error(
+				`Sia «${categoryLabel(name)}» sia «${categoryLabel(targetCategory)}» contengono il file «${file}»: prima sposta o elimina una delle due canzoni.`
+			);
 		}
 	}
 	for (const file of files) {
@@ -201,10 +203,12 @@ export async function moveSong(
 	newCategory: string
 ): Promise<void> {
 	const categories = await listCategories();
-	if (!categories.includes(newCategory)) throw new Error('categoria non valida');
+	if (!categories.includes(newCategory)) throw new Error(`La categoria «${categoryLabel(newCategory)}» non esiste.`);
 	if (newCategory === category) return;
 	if (await songExists(newCategory, file)) {
-		throw new Error(`${newCategory}/${file} esiste già`);
+		throw new Error(
+			`La categoria «${categoryLabel(newCategory)}» contiene già il file «${file}».`
+		);
 	}
 	// the {tag:...} directive mirrors the category: rewrite it while moving
 	const song = parse(await readSong(category, file));

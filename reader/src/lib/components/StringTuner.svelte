@@ -51,14 +51,14 @@
 				</button>
 			{/each}
 		</div>
-		<button class="all" onclick={playAll}>Suona tutte, dalla 6ª alla 1ª</button>
+		<button class="all" onclick={playAll}>Suona tutte le corde, dalla 6ª alla 1ª</button>
 		<p class="hint">
-			Tocca una corda per sentire come dovrebbe suonare, poi gira la sua meccanica finché la tua
-			corda dà la stessa nota. Il suono qui è sintetico: serve l'altezza giusta, non il timbro di
-			una chitarra.
+			Tocca una corda per sentire come dovrebbe suonare, poi gira la meccanica di quella corda sulla
+			tua chitarra finché non dà la stessa nota. Il suono qui è sintetico: conta l'altezza della nota,
+			non il timbro.
 		</p>
 	{:else}
-		<p class="hint">Questo browser non riesce a generare suoni, quindi il riferimento non parte.</p>
+		<p class="hint">Questo browser non riesce a generare suoni, quindi non posso farti sentire le note di riferimento.</p>
 	{/if}
 </div>
 

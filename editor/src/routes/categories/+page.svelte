@@ -3,6 +3,7 @@
 	import { refreshAll } from '$app/navigation';
 	import { categoryLabel, isValidCategoryName } from '@canzoniere/shared/categories';
 	import { slugify } from '#lib/slug.js';
+	import { songCount } from '#lib/counts.js';
 
 	let { data } = $props();
 
@@ -86,7 +87,7 @@
 			body: JSON.stringify({ order })
 		});
 		if (!res.ok) {
-			alert("Errore durante il riordino");
+			alert('Non ho potuto cambiare l’ordine delle categorie.');
 			return;
 		}
 		await refreshAll();
@@ -102,8 +103,8 @@
 		const target =
 			count > 0
 				? prompt(
-						`La categoria "${category}" contiene ${count} canzoni.\n` +
-							`Inserisci la categoria di destinazione in cui spostarle:\n\n${list}`,
+						`La categoria «${category}» contiene ${songCount(count)}.\n` +
+							`Scrivi il nome della categoria in cui ${count === 1 ? 'spostarla' : 'spostarle'}:\n\n${list}`,
 						others[0].category
 					)
 				: // empty category: nothing to move, but the API still wants a valid target
@@ -111,11 +112,11 @@
 		if (target === null) return; // user cancelled
 		const dest = (target ?? '').trim();
 		if (count > 0 && !data.categories.some((c) => c.category === dest)) {
-			alert(`La categoria di destinazione "${dest}" non esiste.`);
+			alert(`La categoria «${dest}» non esiste.`);
 			return;
 		}
 
-		if (!confirm(`Eliminare la categoria "${category}"${count > 0 ? ` e spostare ${count} canzoni in "${dest}"` : ''}?`)) return;
+		if (!confirm(`Eliminare la categoria «${category}»${count > 0 ? ` e spostare ${songCount(count)} in «${dest}»` : ''}?`)) return;
 
 		const res = await fetch(resolve(`api/categories/${encodeURIComponent(category)}`), {
 			method: 'DELETE',
@@ -123,7 +124,7 @@
 			body: JSON.stringify({ target: dest })
 		});
 		if (!res.ok) {
-			alert((await res.json()).message ?? "Errore durante l'eliminazione");
+			alert((await res.json()).message ?? `Non ho potuto eliminare la categoria «${category}».`);
 			return;
 		}
 		await refreshAll();
@@ -136,9 +137,9 @@
 
 <h2>Gestione categorie</h2>
 <p class="intro">
-	Le categorie sono le cartelle in cui vivono le canzoni. Le modifiche qui si riflettono sul
-	filesystem: rinominando una categoria viene riscritto il <code>{`{tag:…}`}</code> di tutte le sue
-	canzoni; eliminandola le canzoni vengono spostate nella categoria che indichi.
+	Le categorie sono le cartelle che contengono le canzoni. Ogni modifica fatta qui cambia subito
+	cartelle e file: se rinomini una categoria, il <code>{`{tag:…}`}</code> di tutte le sue canzoni viene
+	aggiornato; se la elimini, le sue canzoni vengono spostate nella categoria che scegli.
 </p>
 
 <form

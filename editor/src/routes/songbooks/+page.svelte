@@ -29,10 +29,10 @@
 	}
 
 	async function remove(name: string) {
-		if (!confirm(`Eliminare il canzoniere "${name}"?`)) return;
+		if (!confirm(`Eliminare il canzoniere «${name}»?`)) return;
 		const res = await fetch(resolve(`api/songbooks/${encodeURIComponent(name)}`), { method: 'DELETE' });
 		if (!res.ok) {
-			alert("Errore durante l'eliminazione");
+			alert(`Non ho potuto eliminare il canzoniere «${name}».`);
 			return;
 		}
 		await refreshAll();

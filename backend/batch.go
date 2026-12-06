@@ -70,6 +70,8 @@ func (s *server) handleSongBatch(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var summary strings.Builder
+	var lastMessage string
+	added := 0
 	for _, f := range req.Files {
 		title := songTitle(f.Content)
 		sha, err := s.gh.fileSHA(ctx, f.Path, s.cfg.baseBranch)
@@ -77,10 +79,12 @@ func (s *server) handleSongBatch(w http.ResponseWriter, r *http.Request) {
 			s.serverError(w, "reading current file", err)
 			return
 		}
-		message := fmt.Sprintf("Aggiorna %s dall'editor", title)
+		message := fmt.Sprintf("Aggiorna «%s» dall'editor", title)
 		if sha == "" {
-			message = fmt.Sprintf("Aggiunge %s dall'editor", title)
+			message = fmt.Sprintf("Aggiunge «%s» dall'editor", title)
+			added++
 		}
+		lastMessage = message
 		if err := s.gh.putFile(ctx, f.Path, branch, message, f.Content, sha); err != nil {
 			s.serverError(w, "committing "+f.Path, err)
 			return
@@ -88,15 +92,22 @@ func (s *server) handleSongBatch(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintf(&summary, "- `%s` (%s)\n", f.Path, title)
 	}
 
-	prTitle := fmt.Sprintf("Aggiorna %d canti dall'editor", len(req.Files))
-	if len(req.Files) == 1 {
-		prTitle = fmt.Sprintf("Aggiorna %s dall'editor", songTitle(req.Files[0].Content))
+	var prTitle string
+	switch n := len(req.Files); {
+	case n == 1:
+		prTitle = lastMessage
+	case added == 0:
+		prTitle = fmt.Sprintf("Aggiorna %d canzoni dall'editor", n)
+	case added == n:
+		prTitle = fmt.Sprintf("Aggiunge %d canzoni dall'editor", n)
+	default:
+		prTitle = fmt.Sprintf("Aggiunge %s e ne aggiorna %d dall'editor", songs(added), n-added)
 	}
 	var body strings.Builder
 	body.WriteString("Modifiche inviate dall'editor online.\n\n")
 	body.WriteString(summary.String())
 	if author := strings.TrimSpace(req.Author); author != "" {
-		fmt.Fprintf(&body, "\n**Autore:** %s\n", author)
+		fmt.Fprintf(&body, "\n**Da:** %s\n", author)
 	}
 	if note := strings.TrimSpace(req.Note); note != "" {
 		fmt.Fprintf(&body, "\n**Nota:** %s\n", note)
@@ -130,4 +141,12 @@ func (s *server) handleEditorPing(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
+}
+
+// songs counts songs in Italian: "1 canzone", "3 canzoni".
+func songs(n int) string {
+	if n == 1 {
+		return "1 canzone"
+	}
+	return fmt.Sprintf("%d canzoni", n)
 }

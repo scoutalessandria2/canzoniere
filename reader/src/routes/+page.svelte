@@ -45,7 +45,7 @@
 	<title>Canzoniere Alessandria 2</title>
 </svelte:head>
 
-<SearchBox bind:value={() => query, setQuery} placeholder="Cerca un canto… (#tag per filtrare)" />
+<SearchBox bind:value={() => query, setQuery} placeholder="Cerca una canzone… (anche per #tag)" />
 
 {#if query.trim() !== ''}
 	<ul class="songs">
@@ -59,7 +59,7 @@
 				</a>
 			</li>
 		{:else}
-			<li class="none">Nessun canto trovato.</li>
+			<li class="none">Nessuna canzone trovata.</li>
 		{/each}
 	</ul>
 {:else}
@@ -84,7 +84,7 @@
 		{#each categories as cat (cat.name)}
 			<a class="card" href={resolve(`c/${cat.name}/`)}>
 				<span class="label">📁 {cat.label}</span>
-				<span class="count">{cat.count} canti</span>
+				<span class="count">{cat.count} {cat.count === 1 ? 'canzone' : 'canzoni'}</span>
 			</a>
 		{/each}
 	</div>
@@ -95,7 +95,7 @@
 			{#each songbooks as book (book.name)}
 				<a class="card" href={resolve(`k/${book.name}/`)}>
 					<span class="label">🗓️ {book.label}</span>
-					<span class="count">{book.songs.length} canti</span>
+					<span class="count">{book.songs.length} {book.songs.length === 1 ? 'canzone' : 'canzoni'}</span>
 				</a>
 			{/each}
 		</div>

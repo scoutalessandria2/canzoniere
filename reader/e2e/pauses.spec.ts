@@ -118,7 +118,7 @@ const stored = (page: Page) =>
 		return raw ? (JSON.parse(raw).pauses as Record<string, number>) : null;
 	}, STORAGE_KEY);
 
-const learnToggle = (page: Page) => page.getByRole('button', { name: 'Impara i tempi', exact: true });
+const learnToggle = (page: Page) => page.getByRole('button', { name: 'Correggi i tempi', exact: true });
 
 // Scrolls until the reading point is a few lines into the song, so a
 // correction back still lands on a real line.
@@ -167,19 +167,19 @@ test('learn on: dragging forward reduces the previous pause', async ({ page }) =
 	expect(await stored(page)).toEqual({ '2': 4 });
 });
 
-test('Proponi links to the editor, Azzera tempi drops the device pauses', async ({ page }) => {
+test('Proponi links to the editor, Ripristina i tempi originali drops the device pauses', async ({ page }) => {
 	await seedDevicePauses(page, { 3: 5 });
 	await open(page);
 	await page.getByRole('button', { name: 'Altre azioni' }).click();
-	const propose = page.getByRole('link', { name: 'Proponi questi tempi' });
+	const propose = page.getByRole('link', { name: 'Proponi i tuoi tempi' });
 	await expect(propose).toHaveAttribute(
 		'href',
 		/\/edit\/chiesa\/danza_la_vita\.cho\?pauses=3:5&fp=[0-9a-f]+$/
 	);
-	await page.getByRole('button', { name: 'Azzera tempi' }).click();
+	await page.getByRole('button', { name: 'Ripristina i tempi originali' }).click();
 	expect(await stored(page)).toBeNull();
 	await expect(propose).toHaveCount(0);
-	await expect(page.getByRole('button', { name: 'Azzera tempi' })).toHaveCount(0);
+	await expect(page.getByRole('button', { name: 'Ripristina i tempi originali' })).toHaveCount(0);
 });
 
 test('learn mode turns off on another song', async ({ page }) => {

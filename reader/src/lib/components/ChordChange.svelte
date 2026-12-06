@@ -90,7 +90,7 @@
 		</div>
 	</div>
 	<div class="picker">
-		<span class="picker-label" id="change-to">Vai su</span>
+		<span class="picker-label" id="change-to">Arriva a</span>
 		<div class="chips" role="group" aria-labelledby="change-to">
 			{#each chords as c (c)}
 				<button class="chip" class:on={to === c} aria-pressed={to === c} onclick={() => (to = c)}>
@@ -131,19 +131,24 @@
 	{/if}
 
 	{#if !fromVoicing || !toVoicing}
-		<p class="hint">Per uno di questi due accordi non c'è un diagramma nel canzoniere.</p>
+		<p class="hint">Per uno di questi due accordi non ho un diagramma.</p>
 	{:else if from === to}
 		<p class="hint">Scegli due accordi diversi per vedere cosa si muove.</p>
 	{:else}
 		{#if pivots.length > 0}
 			<p class="pivot">
-				<strong>Dita che restano ferme</strong>: {stringList(pivots.map((m) => m.string))}. Lascia
-				giù quelle e muovi solo le altre: è il trucco per cambiare accordo a tempo.
+				{#if pivots.length === 1}
+					<strong>Dito che resta fermo</strong>: quello {stringList(pivots.map((m) => m.string))}.
+					Tienilo giù e muovi solo le altre dita: è il trucco per cambiare accordo a tempo.
+				{:else}
+					<strong>Dita che restano ferme</strong>: quelle {stringList(pivots.map((m) => m.string))}.
+					Tienile giù e muovi solo le altre: è il trucco per cambiare accordo a tempo.
+				{/if}
 			</p>
 		{:else}
 			<p class="pivot">
-				<strong>Nessun dito resta fermo</strong>: qui la mano si stacca e si riforma. Conviene
-				provare il passaggio molto lento, guardando dove va prima il dito più importante.
+				<strong>Nessun dito resta fermo</strong>: qui la mano si stacca e si riposiziona tutta.
+				Conviene provare il passaggio molto lentamente, guardando dove va prima il dito più importante.
 			</p>
 		{/if}
 		<ul class="moves">

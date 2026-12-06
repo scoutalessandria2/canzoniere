@@ -92,7 +92,7 @@ const SPECS: DirectiveSpec[] = [
 		suggest: true
 	},
 	{ name: 'title', aliases: ['t'], kind: 'meta', value: 'text', description: 'titolo', suggest: true },
-	{ name: 'artist', kind: 'meta', value: 'text', description: 'autore', suggest: true },
+	{ name: 'artist', kind: 'meta', value: 'text', description: 'artista', suggest: true },
 	{
 		name: 'columns',
 		aliases: ['col'],
@@ -109,7 +109,7 @@ const SPECS: DirectiveSpec[] = [
 		kind: 'other',
 		value: 'int',
 		placeholder: '2',
-		description: 'trasporta gli accordi di N semitoni nel PDF',
+		description: 'traspone gli accordi di N semitoni nel PDF',
 		suggest: true
 	},
 	// the editor writes it from the category on save
@@ -241,7 +241,7 @@ export function analyze(source: string): { lines: LineInfo[]; problems: Problem[
 				const trimmed = line.trimStart();
 				const message =
 					trimmed !== line && DIRECTIVE_RE.test(trimmed)
-						? 'Togli gli spazi prima della «{»: così la riga è letta come testo'
+						? 'Togli gli spazi prima della «{», altrimenti la riga viene letta come testo'
 						: malformedMessage(trimmed);
 				const problem: Problem = { line: idx, severity: 'error', message };
 				problems.push(problem);
@@ -315,7 +315,7 @@ function check(
 		return {
 			part: 'line',
 			severity: 'warning',
-			message: 'Pausa prima della prima riga di testo: il reader la ignora'
+			message: 'Pausa in cima alla canzone: il reader la ignora'
 		};
 	return null;
 }

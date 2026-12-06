@@ -214,7 +214,7 @@
 					onpointerdown={(e) => chipPointerDown(e, chord)}
 					onpointermove={chipPointerMove}
 					onpointerup={() => chipPointerUp(chord)}
-					title="Trascina sul testo, oppure tocca e poi tocca la posizione"
+					title="Trascina l'accordo sul testo, oppure toccalo e poi tocca una lettera"
 					data-testid="palette-chip"
 				>
 					{displayChord(chord)}
@@ -323,12 +323,12 @@
 				<div class="pill-actions" data-testid="pill-actions">
 					<strong>{displayChord(line.chords[editingIdx].chord)}</strong>
 					<span class="pill-hint">
-						tocca un accordo in alto per sostituirlo, una lettera per spostarlo
+						per cambiarlo tocca un accordo in alto, per spostarlo tocca una lettera
 					</span>
 					<button class="remove" onclick={removeChord} data-testid="focus-chord-remove">
 						✕ Rimuovi
 					</button>
-					<button class="cancel" onclick={() => (editingIdx = null)} title="Annulla">✓ Fatto</button>
+					<button class="cancel" onclick={() => (editingIdx = null)} title="Deseleziona l'accordo">✓ Fatto</button>
 				</div>
 			{/if}
 		</div>

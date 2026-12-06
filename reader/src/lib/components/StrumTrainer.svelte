@@ -181,7 +181,7 @@
 
 	<div class="transport">
 		<button class="go" class:on={playing} onclick={toggle} disabled={!audioSupported()}>
-			{playing ? '■ Ferma' : '▶ Parti'}
+			{playing ? '■ Ferma' : '▶ Avvia'}
 		</button>
 		<label class="speed">
 			<span>{bpm} bpm</span>
@@ -189,18 +189,18 @@
 		</label>
 		<label class="click">
 			<input type="checkbox" bind:checked={withClick} />
-			<span>click</span>
+			<span>metronomo</span>
 		</label>
 	</div>
 
 	{#if audioSupported()}
 		<p class="hint">
 			Il puntino è una pennata saltata: il braccio scende e risale comunque, senza toccare le corde.
-			Parti lento, anche a 50 bpm, e alza la velocità solo quando la mano va da sola.
+			Comincia con un tempo lento, anche 50 bpm, e aumenta la velocità solo quando la mano va da sola.
 		</p>
 	{:else}
 		<p class="hint">
-			Questo browser non riesce a generare suoni: resta lo schema delle pennate da leggere a tempo.
+			Questo browser non riesce a generare suoni, ma puoi seguire a tempo lo schema delle pennate.
 		</p>
 	{/if}
 </div>

@@ -2,6 +2,7 @@
 	import { refreshAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { categoryLabel } from '@canzoniere/shared/categories';
+	import { songCount } from '#lib/counts.js';
 	import { online } from '#lib/online.js';
 	import { getPending } from '#lib/pending.svelte.js';
 
@@ -17,7 +18,7 @@
 		})
 	);
 
-	async function move(file: string, newCategory: string) {
+	async function move(file: string, title: string, newCategory: string) {
 		const res = await fetch(resolve(`api/songs/${encodeURIComponent(data.category)}/${encodeURIComponent(file)}`), {
 			method: 'PATCH',
 			headers: { 'content-type': 'application/json' },
@@ -25,19 +26,20 @@
 			}
 		);
 		if (!res.ok) {
-			alert('Errore durante lo spostamento');
+			const reason = ((await res.json().catch(() => ({}))) as { message?: string }).message;
+			alert(`Non ho potuto spostare «${title}».${reason ? ` ${reason}` : ''}`);
 			return;
 		}
 		await refreshAll();
 	}
 
 	async function remove(file: string, title: string) {
-		if (!confirm(`Eliminare "${title}"?`)) return;
+		if (!confirm(`Eliminare «${title}»?`)) return;
 
 		const res = await fetch(resolve(`api/songs/${encodeURIComponent(data.category)}/${encodeURIComponent(file)}`), { method: 'DELETE' });
 
 		if (!res.ok) {
-			alert("Errore durante l'eliminazione");
+			alert(`Non ho potuto eliminare «${title}».`);
 			return;
 		}
 		await refreshAll();
@@ -45,7 +47,7 @@
 </script>
 
 <nav class="crumbs">
-	<a href="{resolve('/')}">Categorie</a>
+	<a href="{resolve('/')}">Canzoni</a>
 	/ {categoryLabel(data.category)}
 </nav>
 
@@ -65,7 +67,7 @@
 	</a>
 </div>
 
-<p class="count" data-testid="song-count">{filtered.length} canzoni</p>
+<p class="count" data-testid="song-count">{songCount(filtered.length)}</p>
 
 <table data-testid="song-table">
 	<thead>
@@ -85,8 +87,8 @@
 						href={resolve(`edit/${encodeURIComponent(s.category)}/${encodeURIComponent(s.file)}`)}
 					>{s.title}</a>
 					{#if online && getPending(`canzoni/${s.category}/${s.file}`)}
-						<span class="edited" title="Modificato su questo dispositivo, in attesa di invio">
-							● modificato
+						<span class="edited" title="Modifica salvata su questo dispositivo e non ancora inviata">
+							● modifica in coda
 						</span>
 					{/if}
 				</td>
@@ -100,7 +102,7 @@
 							onchange={(e) => {
 								const v = e.currentTarget.value;
 								e.currentTarget.value = '';
-								if (v) move(s.file, v);
+								if (v) move(s.file, s.title, v);
 							}}
 						>
 							<option value="" disabled>Sposta in…</option>

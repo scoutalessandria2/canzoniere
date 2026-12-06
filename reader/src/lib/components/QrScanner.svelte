@@ -86,7 +86,7 @@
 				raf = requestAnimationFrame(scan);
 			} catch {
 				error =
-					'Fotocamera non disponibile. Controlla i permessi della fotocamera per questa app.';
+					'Non riesco ad aprire la fotocamera. Controlla che questa app abbia il permesso di usarla.';
 			}
 		})();
 
@@ -101,7 +101,7 @@
 
 <div class="scanner" role="dialog" aria-label="Inquadra un QR code">
 	<div class="head">
-		<span>Inquadra un QR</span>
+		<span>Inquadra un QR code</span>
 		<button class="close" onclick={onclose} aria-label="Chiudi lo scanner">✕</button>
 	</div>
 	{#if error}
@@ -112,8 +112,8 @@
 		<div class="frame" aria-hidden="true"></div>
 		<p class="hint">
 			{rejected
-				? 'Questo QR non è una scaletta del canzoniere.'
-				: 'Punta la fotocamera sul QR della scaletta.'}
+				? 'Questo QR code non apre né una scaletta né un canzoniere.'
+				: 'Inquadra il QR code di una scaletta o di un canzoniere.'}
 		</p>
 	{/if}
 </div>

@@ -9,6 +9,7 @@
 	import { PAUSE_MAX, isTimedLine } from '@canzoniere/shared/pauses';
 	import { englishChordToLatin, simplifyChord, transposeChord } from '@canzoniere/shared/chords';
 	import { slugify } from '#lib/slug.js';
+	import { responseError } from '#lib/http.js';
 	import ChordProEditor from './ChordProEditor.svelte';
 	import LyricLineEditor from './LyricLineEditor.svelte';
 	import LineByLineEditor from './LineByLineEditor.svelte';
@@ -264,7 +265,7 @@
 		{ label: 'Tablatura', testid: 'add-tab', make: () => ({ type: 'tab', text: TAB_TEMPLATE }) },
 		{ label: 'Inizio ritornello', testid: 'add-chorus-start', make: () => ({ type: 'chorus_start' }) },
 		{ label: 'Fine ritornello', testid: 'add-chorus-end', make: () => ({ type: 'chorus_end' }) },
-		{ label: 'Pausa scorrimento', testid: 'add-pause', make: () => ({ type: 'pause', seconds: 4 }) }
+		{ label: 'Pausa', testid: 'add-pause', make: () => ({ type: 'pause', seconds: 4 }) }
 	];
 
 	// which add menu is open: a line index (insert below that line), 'top'
@@ -331,7 +332,7 @@
 						body: JSON.stringify({ category })
 						}
 					);
-					if (!res.ok) throw new Error(await res.text());
+					if (!res.ok) throw new Error(await responseError(res));
 					savedCategory = category;
 				}
 
@@ -341,9 +342,9 @@
 					body: JSON.stringify({ content })
 					}
 				);
-				if (!res.ok) throw new Error(await res.text());
+				if (!res.ok) throw new Error(await responseError(res));
 				savedContent = content;
-				status = 'Salvato ✓';
+				status = 'Canzone salvata ✓';
 				if (moved) {
 					await goto(resolve(`edit/${encodeURIComponent(category)}/${encodeURIComponent(file)}`));
 				}
@@ -354,13 +355,13 @@
 					headers: { 'content-type': 'application/json' },
 					body: JSON.stringify({ category, file: newFile, content })
 				});
-				if (!res.ok) throw new Error(await res.text());
+				if (!res.ok) throw new Error(await responseError(res));
 				savedContent = content;
-				status = 'Creato ✓';
+				status = 'Canzone creata ✓';
 				await goto(resolve(`edit/${encodeURIComponent(category)}/${encodeURIComponent(newFile)}`));
 			}
 		} catch (e) {
-			status = `Errore: ${e instanceof Error ? e.message : e}`;
+			status = `Non ho potuto salvare la canzone: ${e instanceof Error ? e.message : e}`;
 		} finally {
 			saving = false;
 		}
@@ -389,7 +390,7 @@
 		savedPath = path;
 		savedContent = content;
 		savedCategory = category;
-		status = 'Salvato sul dispositivo ✓ (da «Invia modifiche» arriva al canzoniere)';
+		status = 'Canzone salvata su questo dispositivo ✓ Per inviarla, apri «Invia modifiche».';
 	}
 </script>
 
@@ -405,7 +406,7 @@
 	>
 		<span class="chevron" class:open={metaOpen}>▸</span>
 		{#if metaOpen}
-			Dettagli canzone
+			Dettagli della canzone
 		{:else}
 			<strong>{song.meta.title || 'Senza titolo'}</strong>
 			{#if song.meta.artist}<span class="meta-summary">{song.meta.artist}</span>{/if}
@@ -434,13 +435,13 @@
 			data-testid="meta-columns"
 		/>
 	</label>
-	<label title="Velocità iniziale dello scorrimento automatico nel reader (1–10). Vuoto = predefinito.">
-		Scorrimento
+	<label title="Velocità iniziale dello scorrimento automatico nel reader, da 1 a 10. Se lasci vuoto il campo, il reader usa quella predefinita.">
+		Velocità di scorrimento
 		<input
 			type="number"
 			min="1"
 			max="10"
-			placeholder="auto"
+			placeholder="predefinita"
 			value={song.meta.scroll ?? ''}
 			oninput={(e) => {
 				const v = parseInt(e.currentTarget.value, 10);
@@ -451,7 +452,7 @@
 	</label>
 	<label
 		title={online && mode === 'edit'
-			? 'Lo spostamento di categoria è disponibile solo in locale'
+			? 'Puoi spostare la canzone in un\'altra categoria solo dall\'editor in locale'
 			: undefined}
 	>
 		Categoria
@@ -463,7 +464,7 @@
 	</label>
 	<label
 		class="tags-field"
-		title="Tag liberi per la ricerca nel reader (es. #omelia). Suggerisce quelli già usati."
+		title="Tag liberi per la ricerca nel reader (es. #omelia). Mentre scrivi, compaiono quelli già usati."
 	>
 		Tag
 		<TagInput bind:tags={song.meta.labels} suggestions={allTags} />
@@ -514,7 +515,7 @@
 		<button
 			class="btn"
 			onclick={() => applyToChords(englishChordToLatin)}
-			title="Converti gli accordi da notazione inglese (A, B, C) a latina (La, Si, Do)"
+			title="Converti gli accordi dalla notazione anglosassone (A, B, C) a quella latina (La, Si, Do)"
 			data-testid="convert-latin"
 		>
 			A→La
@@ -522,7 +523,7 @@
 		<button
 			class="btn"
 			onclick={() => applyToChords((c) => transposeChord(c, -1))}
-			title="Trasponi tutti gli accordi di un semitono in giù"
+			title="Abbassa tutti gli accordi di un semitono"
 			data-testid="transpose-down"
 		>
 			−1
@@ -530,7 +531,7 @@
 		<button
 			class="btn"
 			onclick={() => applyToChords((c) => transposeChord(c, 1))}
-			title="Trasponi tutti gli accordi di un semitono in su"
+			title="Alza tutti gli accordi di un semitono"
 			data-testid="transpose-up"
 		>
 			+1
@@ -553,7 +554,7 @@
 		class:toggled={showLineTools}
 		onclick={() => showLineTools = !showLineTools}
 		aria-pressed={showLineTools}
-		title="Mostra gli strumenti di riga (elimina, aggiungi)"
+		title="Mostra i comandi di ogni riga"
 		data-testid="line-tools-toggle"
 	>
 		✎ Righe
@@ -739,8 +740,8 @@
 								<button
 									class="icon-btn"
 									onclick={() => addLine(idx, { type: 'pause', seconds: 4 })}
-									title="Pausa dopo questa riga"
-									aria-label="Pausa dopo questa riga"
+									title="Aggiungi una pausa dopo questa riga"
+									aria-label="Aggiungi una pausa dopo questa riga"
 									data-testid="add-pause-after"
 								>
 									<Icon name="pause" />
@@ -770,7 +771,10 @@
 			<p class="no-chords">Nessun accordo</p>
 		{:else}
 			{#each panelChords as chord (chord)}
-				<ChordDiagram name={chord} />
+				<ChordDiagram
+					name={chord}
+					unknownTitle="ChordPro non ha un diagramma per questo accordo: nel PDF non comparirà"
+				/>
 			{/each}
 		{/if}
 	</aside>

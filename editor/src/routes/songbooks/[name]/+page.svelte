@@ -47,10 +47,14 @@
 				headers: { 'content-type': 'application/json' },
 				body: JSON.stringify({ entries: $state.snapshot(entries) })
 			});
-			if (!res.ok) throw new Error(await res.text());
-			status = 'Salvato ✓';
+			if (!res.ok) {
+				const reason = ((await res.json().catch(() => ({}))) as { message?: string }).message;
+				throw new Error(reason);
+			}
+			status = 'Canzoniere salvato ✓';
 		} catch (e) {
-			status = `Errore: ${e instanceof Error ? e.message : e}`;
+			const reason = e instanceof Error ? e.message : '';
+			status = `Non ho potuto salvare il canzoniere.${reason ? ` ${reason}` : ''}`;
 		} finally {
 			saving = false;
 		}
@@ -93,13 +97,13 @@
 						<button onclick={() => move(i, 1)} disabled={i === entries.length - 1} title="Sposta giù">
 							↓
 						</button>
-						<button class="remove" onclick={() => removeAt(i)} title="Rimuovi" data-testid="entry-remove">
+						<button class="remove" onclick={() => removeAt(i)} title="Togli dal canzoniere" data-testid="entry-remove">
 							✕
 						</button>
 					</span>
 				</li>
 			{:else}
-				<li class="empty">Nessuna canzone: aggiungile dalla lista a fianco.</li>
+				<li class="empty">Nessuna canzone: scegline una in «Aggiungi canzoni», qui accanto.</li>
 			{/each}
 		</ol>
 	</section>

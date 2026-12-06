@@ -8,7 +8,7 @@
 		placeholder?: string;
 	}
 
-	let { value = $bindable(), placeholder = 'Cerca un canto…' }: Props = $props();
+	let { value = $bindable(), placeholder = 'Cerca una canzone…' }: Props = $props();
 
 	let focused = $state(false);
 

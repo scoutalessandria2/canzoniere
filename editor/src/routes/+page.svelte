@@ -4,6 +4,7 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { categoryLabel } from '@canzoniere/shared/categories';
+	import { songCount } from '#lib/counts.js';
 
 	let { data } = $props();
 
@@ -48,7 +49,7 @@
 />
 
 {#if search.trim() !== ''}
-	<p class="count" data-testid="song-count">{filtered.length} canzoni</p>
+	<p class="count" data-testid="song-count">{songCount(filtered.length)}</p>
 
 	<table data-testid="song-table">
 		<thead>
@@ -87,7 +88,7 @@
 			>
 				<span class="icon">📁</span>
 				<span class="name">{categoryLabel(c.category)}</span>
-				<span class="count">{c.count} canzoni</span>
+				<span class="count">{songCount(c.count)}</span>
 			</a>
 		{/each}
 	</div>

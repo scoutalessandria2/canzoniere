@@ -68,8 +68,8 @@
         "tag",
         "sorttitle"
       ],
-      "label": "Canzoni per tipo",
-      "break": "\n%{tag|%{}|Unspecified}",
+      "label": "Canzoni per categoria",
+      "break": "\n%{tag|%{}|Senza categoria}",
       "line": "%{title}%{artist| - %{}}",
       "pageno": "%{page}",
       "omit": false

@@ -11,14 +11,14 @@
 <nav><a href="{resolve('/')}">← Canzoniere</a></nav>
 <h1>Crediti</h1>
 <p class="intro">
-	Chi ha scelto i canti, chi ha costruito l'applicazione e a chi appartengono i diritti sui brani.
+	Chi ha scelto le canzoni, chi ha sviluppato l'applicazione e a chi appartengono i diritti sulle canzoni.
 </p>
 
-<h2>I canti</h2>
+<h2>Le canzoni</h2>
 <div class="card">
 	<p>
-		I {songCount} canti raccolti qui, divisi in {categoryCount} categorie, sono stati scelti dai ragazzi
-		del reparto del <strong>Gruppo Scout Alessandria 2</strong>: sono i canti che si cantano davvero
+		Le {songCount} canzoni raccolte qui, divise in {categoryCount} categorie, sono state scelte dai ragazzi
+		del reparto del <strong>Gruppo Scout Alessandria 2</strong>: sono le canzoni che si cantano davvero
 		attorno al fuoco, in route, alle veglie e alle messe.
 	</p>
 </div>
@@ -26,22 +26,21 @@
 <h2>L'applicazione</h2>
 <div class="card">
 	<p>
-		Il canzoniere digitale — la web app, l'editor dei canti e il PDF stampabile — è stato realizzato
+		Il canzoniere digitale — la web app, l'editor delle canzoni e il PDF stampabile — è stato realizzato
 		da <strong>Luca Lusso</strong>.
 	</p>
 	<p class="muted">
-		Segnalazioni, correzioni e richieste di nuovi canti sono benvenute: usa la pagina 
-		<a href={resolve(`suggerimenti/`)}>Commenti e suggerimenti</a>
-		.
+		Segnalazioni, correzioni e richieste di nuove canzoni sono benvenute: scrivile nella pagina
+		<a href={resolve(`suggerimenti/`)}>Commenti e suggerimenti</a>.
 	</p>
 </div>
 
 <h2>Diritti d'autore</h2>
 <div class="card">
 	<p>
-		I testi e le musiche dei brani riprodotti in questa applicazione sono di proprietà dei
+		I testi e le musiche delle canzoni riprodotte in questa applicazione sono di proprietà dei
 		rispettivi autori ed editori, ai quali appartengono tutti i diritti di utilizzazione economica
-		e i diritti morali ai sensi della legge 22 aprile 1941 n. 633 sul diritto d'autore.
+		e i diritti morali ai sensi della legge 22 aprile 1941, n. 633 sul diritto d'autore.
 	</p>
 	<p>
 		Questa raccolta non ha alcuna finalità di lucro e non viene venduta né distribuita
@@ -49,18 +48,18 @@
 		delle attività educative del gruppo scout.
 	</p>
 	<p>
-		Le eventuali attribuzioni indicate nei singoli canti sono riportate in buona fede sulla base
+		Le eventuali attribuzioni indicate nelle singole canzoni sono riportate in buona fede sulla base
 		delle fonti disponibili e possono essere incomplete o imprecise.
 	</p>
 	<p class="muted">
-		Se sei titolare dei diritti su uno dei brani e desideri correggere l'attribuzione o richiedere
+		Se sei titolare dei diritti su una delle canzoni e desideri correggere l'attribuzione o richiedere
 		la rimozione del testo, scrivi a
 		<a
 			href={feedbackHref(
 				'Segnalazione diritti d’autore',
-				'Indica il titolo del canto e la richiesta (correzione dell’attribuzione o rimozione del testo).'
+				'Indica il titolo della canzone e la richiesta (correzione dell’attribuzione o rimozione del testo).'
 			)}>{FEEDBACK_EMAIL}</a
-		>: il contenuto sarà corretto o rimosso senza indugio.
+		>: chi cura il canzoniere correggerà l'attribuzione o toglierà il testo senza indugio.
 	</p>
 </div>
 
