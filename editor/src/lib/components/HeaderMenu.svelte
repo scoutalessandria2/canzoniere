@@ -86,6 +86,9 @@
 	}
 
 	.inline a {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
 		color: var(--header-text);
 		text-decoration: none;
 		font-size: var(--text-lg);
@@ -101,16 +104,22 @@
 		font-weight: 600;
 	}
 
+	/* A circle for one digit, a pill for two. */
 	.badge {
-		display: inline-block;
-		min-width: 1.2em;
-		text-align: center;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		min-width: 1.6em;
+		height: 1.6em;
+		line-height: 1;
 		background: var(--brand);
 		color: var(--header-bg);
 		border-radius: var(--radius-pill);
 		font-size: var(--text-xs);
 		font-weight: 700;
-		padding: 0.05rem var(--space-2);
+		font-variant-numeric: tabular-nums;
+		padding: 0 0.45em;
 	}
 
 	.burger {
