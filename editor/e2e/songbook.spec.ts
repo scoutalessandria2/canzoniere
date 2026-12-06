@@ -28,9 +28,9 @@ test('home lists categories as folders, folder opens its song list', async ({ pa
 	await goto(page, '/');
 	const folders = page.getByTestId('folder');
 	await expect(folders).toHaveCount(3);
-	await expect(folders.filter({ hasText: 'Reparto' })).toContainText('0 canzoni');
+	await expect(folders.filter({ hasText: 'Reparto' })).toContainText('Nessuna canzone');
 	const varie = folders.filter({ hasText: 'Varie' });
-	await expect(varie).toContainText('1 canzoni');
+	await expect(varie).toContainText('1 canzone');
 
 	await varie.click();
 	await expect(page).toHaveURL(/\/c\/varie/);
@@ -51,7 +51,7 @@ test('global search from the home page finds songs across all categories', async
 
 	// no match: zero count, no rows
 	await search.fill('inesistente');
-	await expect(page.getByTestId('song-count')).toHaveText('0 canzoni');
+	await expect(page.getByTestId('song-count')).toHaveText('Nessuna canzone');
 
 	// clearing the field brings the folders back
 	await search.fill('');
@@ -210,7 +210,7 @@ test('edit an existing chord and move one by dragging', async ({ page }) => {
 
 	// save and verify the file on disk
 	await page.getByTestId('save').click();
-	await expect(page.getByTestId('save-status')).toHaveText('Salvato ✓');
+	await expect(page.getByTestId('save-status')).toHaveText('Canzone salvata ✓');
 
 	const content = fs.readFileSync(path.join(TMP, 'varie', 'stella_del_mattino.cho'), 'utf-8');
 	expect(content).toContain('Stella [Rem]del mattino brilla');
@@ -342,7 +342,7 @@ test('event songbooks: list, view, create, edit, delete', async ({ page }) => {
 	await page.getByTestId('picker-add').first().click();
 	await expect(page.getByTestId('songbook-entry')).toHaveCount(2);
 	await page.getByTestId('songbook-save').click();
-	await expect(page.getByTestId('songbook-status')).toHaveText('Salvato ✓');
+	await expect(page.getByTestId('songbook-status')).toHaveText('Canzoniere salvato ✓');
 
 	const file = path.join(TMP_BOOKS, 'campo_estivo.txt');
 	const lines = fs.readFileSync(file, 'utf-8').trim().split('\n');
@@ -352,7 +352,7 @@ test('event songbooks: list, view, create, edit, delete', async ({ page }) => {
 	// remove one entry and save again
 	await page.getByTestId('entry-remove').first().click();
 	await page.getByTestId('songbook-save').click();
-	await expect(page.getByTestId('songbook-status')).toHaveText('Salvato ✓');
+	await expect(page.getByTestId('songbook-status')).toHaveText('Canzoniere salvato ✓');
 	expect(fs.readFileSync(file, 'utf-8').trim().split('\n')).toHaveLength(1);
 
 	// delete the songbook from the list
@@ -611,7 +611,7 @@ test('song tags: add with normalization, save as x_tag, autocomplete on existing
 
 	// saved as one {x_tag:...} per tag, after the category {tag:...}
 	await page.getByTestId('save').click();
-	await expect(page.getByTestId('save-status')).toHaveText('Salvato ✓');
+	await expect(page.getByTestId('save-status')).toHaveText('Canzone salvata ✓');
 	const file = path.join(TMP, 'varie', 'prova_semplifica.cho');
 	expect(fs.readFileSync(file, 'utf-8')).toContain(
 		'{tag:Varie}\n{x_tag:omelia}\n{x_tag:spirito-santo}\n'
@@ -688,7 +688,7 @@ test('small screens: the visual tab opens in line-by-line mode, tap places chord
 
 	// save and verify the generated chordpro
 	await page.getByTestId('save').click();
-	await expect(page.getByTestId('save-status')).toHaveText('Salvato ✓');
+	await expect(page.getByTestId('save-status')).toHaveText('Canzone salvata ✓');
 	const content = fs.readFileSync(path.join(TMP, 'varie', 'prova_riga_per_riga.cho'), 'utf-8');
 	expect(content).toContain('[Do]Alza [Sol]gli occhi verso il cielo');
 	expect(content).toContain('[Do]e respira il vento nuovo');
@@ -837,7 +837,7 @@ test('pauses: a proposal link is applied, a stale or malformed one is not', asyn
 	// the proposal is an unsaved change: saving writes it
 	await goto(page, `/edit/varie/pausa_proposta.cho?pauses=1:6&fp=${fp}`);
 	await page.getByTestId('save').click();
-	await expect(page.getByTestId('save-status')).toHaveText('Salvato ✓');
+	await expect(page.getByTestId('save-status')).toHaveText('Canzone salvata ✓');
 	expect(fs.readFileSync(file, 'utf-8')).toMatch(/settembre\n\{x_pause:6\}/);
 	fs.rmSync(file);
 });
@@ -924,7 +924,7 @@ test('chordpro tab: wrong directives are marked and listed, a click goes to the 
 	await raw.fill(lines.join('\n'));
 
 	await expect(page.getByTestId('raw-problem')).toHaveText([
-		/^Riga 3\s+Pausa prima della prima riga di testo/,
+		/^Riga 3\s+Pausa in cima alla canzone/,
 		/^Riga 6\s+«x_pause» vuole un numero intero da 1 a 60/,
 		/^Riga 7\s+Direttiva sconosciuta «x_pausa»: forse «x_pause»\?/,
 		/^Riga 8\s+«x_tag» vuole un valore/,

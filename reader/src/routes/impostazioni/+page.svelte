@@ -21,8 +21,8 @@
 <nav><a href="{resolve('/')}">← Canzoniere</a></nav>
 <h1>Impostazioni</h1>
 <p class="intro">
-	Le impostazioni restano su questo dispositivo: chi apre il canzoniere da un altro telefono trova
-	le sue.
+	Le impostazioni restano su questo dispositivo: chi apre il canzoniere da un altro dispositivo
+	trova le sue.
 </p>
 
 <h2>Modalità studente</h2>
@@ -31,37 +31,36 @@
 		<div>
 			<strong>Impara mentre suoni</strong>
 			<p class="what">
-				Con la modalità studente accesa ogni canto diventa anche una lezione. Con la modalità
-				spenta il canzoniere resta esattamente com'è.
+				Se attivi la modalità studente, ogni canzone diventa anche una lezione; se la disattivi, il
+				canzoniere resta esattamente com'è.
 			</p>
 		</div>
 		{#if ready}
 			<button class="switch" class:on={student} onclick={toggle} aria-pressed={student}>
-				{student ? 'Accesa' : 'Spenta'}
+				{student ? 'Attiva' : 'Disattivata'}
 			</button>
 		{/if}
 	</div>
 	<ul>
 		<li>
-			<strong>Gli accordi sopra le parole si toccano</strong>: si apre il diagramma, dove vanno le
-			dita, il suono dell'accordo e la prova col microfono.
+			<strong>Puoi toccare gli accordi sopra le parole</strong>: si apre una scheda con il diagramma,
+			la posizione delle dita, il suono dell'accordo e la prova con il microfono.
 		</li>
 		<li>
-			<strong>Sotto il titolo compare quanto sei pronto</strong>: quali accordi del canto sai già,
-			quali mancano e, quando c'è, il trasporto che lo rende suonabile con i soli accordi che
-			conosci.
+			<strong>Nel menu «⋯» della canzone vedi a che punto sei</strong>: la voce «Studia» indica
+			quanti accordi ti restano da imparare.
 		</li>
 		<li>
-			<strong>Il pulsante «Studia»</strong> apre un percorso in tre passi: gli accordi del canto, i
-			cambi che il canto chiede davvero col metronomo, e la suonata finale col copilota.
+			<strong>La voce «Studia»</strong> apre un percorso in tre passi: prima gli accordi della
+			canzone e, quando c'è, il trasporto che la rende suonabile con i soli accordi che sai
+			già; poi i cambi tra un accordo e l'altro, da provare con il metronomo; infine la suonata
+			con il copilota.
 		</li>
 	</ul>
 	<p class="hint">
-		Gli accordi che segni come «lo so fare» sono gli stessi di 
-		<a href={resolve(`accordi/`)}>Cosa posso suonare</a>
-		, e la teoria dietro le schede sta tutta in 
-		<a href={resolve(`impara/`)}>Impara la chitarra</a>
-		.
+		Gli accordi che segni con «Lo so fare» sono gli stessi della pagina
+		<a href={resolve(`accordi/`)}>Cosa posso suonare</a>, e la teoria è spiegata nella pagina
+		<a href={resolve(`impara/`)}>Impara la chitarra</a>.
 	</p>
 </div>
 

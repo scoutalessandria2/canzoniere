@@ -50,7 +50,7 @@
 >
 	<div class="head">
 		<strong>{chord}</strong>
-		{#if known}<span class="badge">già tuo</span>{/if}
+		{#if known}<span class="badge">lo sai già</span>{/if}
 		<button class="close" onclick={onclose} aria-label="Chiudi">✕</button>
 	</div>
 
@@ -77,7 +77,7 @@
 				{/if}
 			</div>
 		{:else}
-			<p class="howto">Per questo accordo non c'è un diagramma nel canzoniere.</p>
+			<p class="howto">Per questo accordo non ho un diagramma.</p>
 		{/if}
 	</div>
 
@@ -94,7 +94,7 @@
 
 	<p class="more">
 		<a href={resolve(`impara/`)} onclick={onclose}>🎓 Impara la chitarra</a>
-		<a href={resolve(`accordi/`)} onclick={onclose}>🎸 I miei accordi</a>
+		<a href={resolve(`accordi/`)} onclick={onclose}>🎸 Cosa posso suonare</a>
 	</p>
 </div>
 

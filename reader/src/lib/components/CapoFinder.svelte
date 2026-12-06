@@ -63,7 +63,7 @@
 
 	{#if alreadyOpen}
 		<p class="verdict">
-			<strong>{target}</strong> è già una posizione aperta: niente capo, niente barrè.
+			Il <strong>{target}</strong> si suona già in posizione aperta: niente capo, niente barrè.
 		</p>
 		<div class="shapes">
 			<figure>
@@ -73,8 +73,8 @@
 		</div>
 	{:else if options.length === 0}
 		<p class="verdict">
-			Per <strong>{target}</strong> non c'è un capo entro il {MAX_CAPO}º tasto che lo trasformi in
-			una posizione aperta. Qui il barrè serve davvero, oppure si cambia tonalità al canto.
+			Per il <strong>{target}</strong>, con il capo fino al {MAX_CAPO}º tasto non trovo nessuna posizione
+			aperta. Qui il barrè serve davvero, oppure bisogna trasportare la canzone in un'altra tonalità.
 		</p>
 	{:else}
 		<p class="verdict">
@@ -100,9 +100,9 @@
 			{/each}
 		</div>
 		<p class="hint">
-			L'ascolto fa sentire la posizione senza capo, cioè un {options[0].shape}: con la pinza al
-			{options[0].capo}º tasto le stesse dita danno il {target}. Se suoni con altri, il capo va messo
-			da tutti allo stesso tasto, altrimenti le tonalità non coincidono.
+			Il pulsante ▶ fa sentire la posizione senza capo, cioè un {options[0].shape}: con il capo al
+			{options[0].capo}º tasto le stesse dita danno il {target}. Se suoni con altri, tutti devono
+			mettere il capo allo stesso tasto, altrimenti le tonalità non coincidono.
 		</p>
 	{/if}
 </div>

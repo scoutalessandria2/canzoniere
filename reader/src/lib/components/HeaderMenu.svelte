@@ -113,7 +113,7 @@
 					<button
 						class="inline-shared-dismiss"
 						onclick={() => sharedOpen = false}
-						aria-label="Chiudi le scalette temporanee"
+						aria-label="Chiudi l'elenco delle scalette temporanee"
 						tabindex="-1"
 					></button>
 					<div class="inline-shared-panel">
@@ -127,7 +127,7 @@
 								<button
 									class="forget"
 									onclick={() => forget(c)}
-									aria-label="Dimentica «{c.t || 'Scaletta'}»"
+									aria-label="Togli «{c.t || 'Scaletta'}» dalle scalette temporanee"
 								>
 									✕
 								</button>
@@ -186,7 +186,7 @@
 						<button
 							class="forget"
 							onclick={() => forget(c)}
-							aria-label="Dimentica «{c.t || 'Scaletta'}»"
+							aria-label="Togli «{c.t || 'Scaletta'}» dalle scalette temporanee"
 						>
 							✕
 						</button>

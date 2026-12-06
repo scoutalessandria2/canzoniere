@@ -51,7 +51,7 @@
 		{/if}
 	</div>
 	<div class="actions">
-		<button class="learned" onclick={onLearned}>Segna come imparato</button>
+		<button class="learned" onclick={onLearned}>Lo so fare</button>
 		<ChordChecker {chord} />
 	</div>
 </details>

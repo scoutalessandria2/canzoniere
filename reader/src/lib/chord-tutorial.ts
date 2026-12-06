@@ -4,6 +4,7 @@
 // ChordPro's frets array goes from the 6th string to the 1st.
 
 import { getChordDefinition } from '@canzoniere/shared/diagrams';
+import { atFret } from './harmony';
 
 const STRING_SHORT = ['Mi basso', 'La', 'Re', 'Sol', 'Si', 'Mi cantino'];
 
@@ -76,12 +77,12 @@ export function chordTutorial(latinChord: string): ChordTutorial | null {
 	const steps: string[] = [];
 	for (const [finger, b] of [...barres.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
 		steps.push(
-			`Appoggia ${FINGERS[finger] ?? 'un dito'} disteso sulle corde dalla ${6 - b.from}ª alla ${6 - b.to}ª, al tasto ${fretNo(b.fret)}: è un barrè, tienilo ben schiacciato.`
+			`Appoggia ${FINGERS[finger] ?? 'un dito'} disteso sulle corde dalla ${6 - b.from}ª alla ${6 - b.to}ª, ${atFret(fretNo(b.fret))} tasto: è un barrè, tienilo ben schiacciato.`
 		);
 	}
 	for (const p of placements) {
 		const who = p.finger ? (FINGERS[p.finger] ?? `il dito ${p.finger}`) : 'un dito';
-		steps.push(`Premi con ${who} la ${stringLabel(p.s)} al tasto ${fretNo(p.fret)}.`);
+		steps.push(`Premi con ${who} la ${stringLabel(p.s)} ${atFret(fretNo(p.fret))} tasto.`);
 	}
 
 	const open: string[] = [];

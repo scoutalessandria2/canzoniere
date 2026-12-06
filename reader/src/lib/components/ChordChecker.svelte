@@ -64,8 +64,8 @@
 			phase = 'error';
 			error =
 				e instanceof DOMException && (e.name === 'NotAllowedError' || e.name === 'SecurityError')
-					? "Permesso negato: consenti l'uso del microfono e riprova."
-					: 'Il microfono non è disponibile su questo dispositivo.';
+					? 'Accesso al microfono negato: consentilo e riprova.'
+					: 'Non riesco a usare il microfono su questo dispositivo.';
 			return;
 		}
 		phase = 'listening';
@@ -121,7 +121,7 @@
 			<p class="result" aria-live="polite">
 				{#if mute}
 					<span class="hint">
-						Non arriva segnale dal microfono: controlla che non sia coperto o usato da un'altra
+						Non ricevo segnale dal microfono: controlla che non sia coperto o usato da un'altra
 						app.
 					</span>
 				{:else if !verdict}

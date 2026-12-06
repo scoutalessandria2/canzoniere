@@ -6,7 +6,7 @@ import type { RequestHandler } from './$types';
 export const PATCH: RequestHandler = async ({ params, request }) => {
 	const { name } = await request.json();
 	if (typeof name !== 'string' || !name) error(400, 'name is required');
-	if (!(await categoryExists(params.category))) error(404, 'categoria non trovata');
+	if (!(await categoryExists(params.category))) error(404, 'Categoria non trovata.');
 	try {
 		await renameCategory(params.category, name);
 	} catch (e) {
@@ -19,7 +19,7 @@ export const PATCH: RequestHandler = async ({ params, request }) => {
 export const DELETE: RequestHandler = async ({ params, request }) => {
 	const { target } = await request.json();
 	if (typeof target !== 'string' || !target) error(400, 'target is required');
-	if (!(await categoryExists(params.category))) error(404, 'categoria non trovata');
+	if (!(await categoryExists(params.category))) error(404, 'Categoria non trovata.');
 	try {
 		await deleteCategory(params.category, target);
 	} catch (e) {

@@ -220,14 +220,14 @@
 	{:else}
 		<div class="text-row" bind:this={textRowEl} data-testid="lyric-text">
 			{#each line.text.split('') as ch, i (i)}
-				<button class="char" data-pos={i} onclick={() => openNewChord(i)} title="Aggiungi accordo qui">
+				<button class="char" data-pos={i} onclick={() => openNewChord(i)} title="Inserisci un accordo qui">
 					{#if ch === ' '}&nbsp;{:else}{ch}{/if}
 				</button>
 			{/each}
 			<button
 				class="char tail"
 				data-pos={line.text.length}
-				title="Aggiungi accordo a fine riga"
+				title="Inserisci un accordo a fine riga"
 				onclick={() => openNewChord(line.text.length)}
 			>
 				&nbsp;

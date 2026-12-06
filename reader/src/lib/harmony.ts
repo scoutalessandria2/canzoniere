@@ -160,10 +160,19 @@ export function voicingDiff(from: Voicing, to: Voicing): VoicingChange[] {
 	return out;
 }
 
+/** «al 3º tasto», with the article elided where the ordinal starts with a vowel: «all'8º tasto». */
+export function atFret(fret: number): string {
+	return fret === 8 || fret === 11 ? `all'${fret}º` : `al ${fret}º`;
+}
+
+function fromFret(fret: number): string {
+	return fret === 8 || fret === 11 ? `dall'${fret}º` : `dal ${fret}º`;
+}
+
 function fretPhrase(s: StringNote): string {
 	if (s.fret < 0) return 'resta muta';
 	if (s.fret === 0) return `suona il ${s.note} a vuoto`;
-	return `suona il ${s.note} al ${s.fret}º tasto`;
+	return `suona il ${s.note} ${atFret(s.fret)} tasto`;
 }
 
 /** One sentence per changed string, explaining the move and what it adds. */
@@ -171,20 +180,21 @@ export function changeSentence(change: VoicingChange, toChord: string): string {
 	const { from, to } = change;
 	const head = `Sulla ${stringLabel(change.string)}`;
 	if (to.fret < 0) return `${head} togli il dito e non suoni più la corda.`;
-	const move =
-		from.fret < 0
-			? `entra nell'accordo e ${fretPhrase(to)}`
-			: to.fret === 0
-				? `alzi il dito dal ${from.fret}º tasto e la corda dà il ${to.note} a vuoto`
-				: from.fret === 0
-					? `appoggi un dito al ${to.fret}º tasto e la corda dà il ${to.note}`
-					: `sposti il dito dal ${from.fret}º al ${to.fret}º tasto e la corda dà il ${to.note}`;
 	const tail =
 		to.role === from.role
 			? `, sempre la ${to.role}`
 			: from.role === null
 				? `, che è la ${to.role} di ${toChord}`
 				: `, che è la ${to.role} di ${toChord} al posto della ${from.role}`;
+	if (from.fret < 0) {
+		return `La ${stringLabel(change.string)} entra nell'accordo e ${fretPhrase(to)}${tail}.`;
+	}
+	const move =
+		to.fret === 0
+			? `alzi il dito ${fromFret(from.fret)} tasto e la corda dà il ${to.note} a vuoto`
+			: from.fret === 0
+				? `appoggi un dito ${atFret(to.fret)} tasto e la corda dà il ${to.note}`
+				: `sposti il dito ${fromFret(from.fret)} ${atFret(to.fret)} tasto e la corda dà il ${to.note}`;
 	return `${head} ${move}${tail}.`;
 }
 
@@ -237,24 +247,24 @@ export function moveSentence(move: StringMove, toChord: string): string {
 			return `${head} togli il dito e non suoni più la corda.`;
 		case 'enter':
 			return to.fret === 0
-				? `${head} la corda torna a suonare, a vuoto: dà il ${to.note}${role}.`
-				: `${head} appoggi un dito al ${to.fret}º tasto e la corda rientra con il ${to.note}${role}.`;
+				? `La ${stringLabel(move.string)} torna a suonare a vuoto e dà il ${to.note}${role}.`
+				: `${head} appoggi un dito ${atFret(to.fret)} tasto e la corda rientra con il ${to.note}${role}.`;
 		case 'press':
-			return `${head} appoggi un dito al ${to.fret}º tasto: da ${from.note} a vuoto passi al ${to.note}${role}.`;
+			return `${head} appoggi un dito ${atFret(to.fret)} tasto: dal ${from.note} a vuoto passi al ${to.note}${role}.`;
 		case 'lift':
-			return `${head} alzi il dito dal ${from.fret}º tasto e la corda suona a vuoto il ${to.note}${role}.`;
+			return `${head} alzi il dito ${fromFret(from.fret)} tasto e la corda suona a vuoto il ${to.note}${role}.`;
 		case 'moves':
-			return `${head} sposti il dito dal ${from.fret}º al ${to.fret}º tasto: dà il ${to.note}${role}.`;
+			return `${head} sposti il dito ${fromFret(from.fret)} ${atFret(to.fret)} tasto e la corda dà il ${to.note}${role}.`;
 		case 'still':
-			return `${head} il dito resta al ${to.fret}º tasto e continua a dare il ${to.note}${role}.`;
+			return `${head} il dito resta ${atFret(to.fret)} tasto e continua a dare il ${to.note}${role}.`;
 		case 'open':
-			return `${head} non tocchi niente: resta a vuoto sul ${to.note}${role}.`;
+			return `${head} non tocchi niente: la corda resta a vuoto e dà il ${to.note}${role}.`;
 	}
 }
 
-/** "la 4ª e la 2ª corda" from a list of string indexes, for the summary lines. */
+/** "sulla 4ª e sulla 2ª corda" from a list of string indexes, for the summary lines. */
 export function stringList(strings: number[]): string {
-	const names = strings.map((s) => `la ${6 - s}ª`);
+	const names = strings.map((s) => `sulla ${6 - s}ª`);
 	if (names.length === 0) return '';
 	if (names.length === 1) return `${names[0]} corda`;
 	return `${names.slice(0, -1).join(', ')} e ${names[names.length - 1]} corda`;

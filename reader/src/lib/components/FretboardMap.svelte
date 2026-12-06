@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { midiAt, noteAt, STRING_NAMES } from '#lib/harmony.js';
+	import { atFret, midiAt, noteAt, STRING_NAMES } from '#lib/harmony.js';
 	import { audioSupported, playNote } from '#lib/audio.js';
 
 	interface Props {
@@ -31,7 +31,7 @@
 			<tr>
 				<th scope="col" class="corner">corda</th>
 				{#each columns as f (f)}
-					<th scope="col">{f === 0 ? 'vuoto' : `${f}º`}</th>
+					<th scope="col">{f === 0 ? 'a vuoto' : `${f}º`}</th>
 				{/each}
 			</tr>
 		</thead>
@@ -65,12 +65,12 @@
 	<p class="readout" aria-live="polite">
 		{#if picked}
 			{6 - picked.string}ª corda ({STRING_NAMES[picked.string]})
-			{#if picked.fret === 0}a vuoto{:else}al {picked.fret}º tasto{/if}: suona un
+			{#if picked.fret === 0}a vuoto{:else}{atFret(picked.fret)} tasto{/if}: suona un
 			<strong>{noteAt(picked.string, picked.fret)}</strong>.
 		{:else if audioSupported()}
 			Tocca una casella per sentire la nota che esce da quella corda a quel tasto.
 		{:else}
-			Questo browser non riesce a generare suoni: resta la tabella delle note.
+			Questo browser non riesce a generare suoni, ma puoi leggere le note nella tabella.
 		{/if}
 	</p>
 {/if}

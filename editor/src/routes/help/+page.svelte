@@ -9,9 +9,15 @@
 <div class="help">
 	<h2>Guida all'uso</h2>
 	<p class="intro">
-		Questo editor gestisce due cose: le <strong>canzoni</strong> (i singoli brani con testo e
-		accordi) e i <strong>canzonieri</strong> (le raccolte di canzoni preparate per un evento). Qui
-		sotto trovi come crearle, modificarle ed eliminarle.
+		Questo editor gestisce due cose: le <strong>canzoni</strong> (testo e accordi di ogni canzone) e
+		i <strong>canzonieri</strong> (le raccolte di canzoni preparate per un evento). Qui sotto trovi
+		le istruzioni per crearli, modificarli ed eliminarli.
+	</p>
+	<p>
+		Nell'editor online le canzoni che salvi restano in coda su questo dispositivo finché non apri
+		<strong>Invia modifiche</strong> dal menu e le invii. Le voci <strong>Categorie</strong> e
+		<strong>Canzonieri</strong> del menu e i comandi per spostare o eliminare le canzoni ci sono solo
+		nell'editor in locale.
 	</p>
 
 	<nav class="toc">
@@ -26,8 +32,9 @@
 	<section id="video">
 		<h3>Video: aggiungere una canzone</h3>
 		<p>
-			Un minuto di video che mostra come aggiungere una canzone con l'editor semplificato, dal
-			titolo fino all'invio in revisione. Le istruzioni sono scritte e lette a voce.
+			Un minuto di video che mostra come aggiungere una canzone con la pagina «Aggiungi un testo»,
+			dal titolo fino all'invio in revisione. Le istruzioni compaiono scritte sullo schermo e una voce
+			le legge.
 		</p>
 		<!-- svelte-ignore a11y_media_has_caption -->
 
@@ -43,90 +50,94 @@
 	<section id="canzoni">
 		<h3>Canzoni</h3>
 		<p>
-			Dalla voce <strong>Canzoni</strong> del menu in alto vedi le canzoni raggruppate per
-			<strong>categoria</strong> (le cartelle 📁). Ogni cartella mostra quante canzoni contiene;
+			La voce <strong>Canzoni</strong> del menu in alto apre le <strong>categorie</strong>: le
+			cartelle 📁 in cui sono raggruppate le canzoni. Ogni cartella mostra quante canzoni contiene;
 			cliccala per aprire l'elenco di quella categoria.
 		</p>
 		<dl>
 			<dt>Creare</dt>
 			<dd>
-				Premi <strong>+ Nuova canzone</strong> in alto a destra. Compila almeno il
-				<strong>Titolo</strong> (è obbligatorio), scegli la categoria e salva con
-				<strong>Crea</strong>. Il nome del file viene generato dal titolo.
+				Premi <strong>+ Aggiungi un testo</strong> in alto a destra. Compila almeno il
+				<strong>Titolo</strong> e il <strong>Testo</strong> (sono obbligatori), scegli la categoria e
+				premi <strong>Salva e apri l'editor</strong>. Il nome del file viene generato dal titolo.
 			</dd>
 			<dt>Modificare</dt>
 			<dd>
-				Apri una categoria e clicca sulla canzone: si apre l'editor. Cambia testo, accordi o i dati
-				in alto, poi premi <strong>Salva</strong>.
+				Apri una categoria e clicca sulla canzone: si apre l'editor. Cambia il testo, gli accordi o i
+				dati in alto, poi premi <strong>Salva</strong>.
 			</dd>
-			<dt>Spostare di categoria</dt>
+			<dt>Cambiare categoria</dt>
 			<dd>
-				Nell'editor cambia il campo <strong>Categoria</strong> e salva: la canzone viene spostata
+				Nell'editor scegli un'altra categoria nel campo <strong>Categoria</strong> e salva: la canzone viene spostata
 				nella nuova cartella.
 			</dd>
 			<dt>Eliminare</dt>
-			<dd>Usa il comando di eliminazione nell'elenco della categoria; ti viene chiesta conferma.</dd>
+			<dd>
+				Nell'elenco della categoria premi <strong>Elimina</strong> sulla riga della canzone; ti viene
+				chiesta conferma.
+			</dd>
 		</dl>
 	</section>
 
 	<section id="editor">
 		<h3>Editor della canzone</h3>
-		<p>In alto imposti i dati del brano:</p>
+		<p>In alto imposti i dati della canzone:</p>
 		<ul>
 			<li>
 				<strong>Titolo</strong>
-				— obbligatorio, da' anche il nome al file.
+				— obbligatorio; dà anche il nome al file.
 			</li>
 
-			<li><strong>Artista</strong>— autore o interprete.</li>
+			<li><strong>Artista</strong> — autore o interprete.</li>
 
 			<li>
 				<strong>Colonne</strong>
-				— su quante colonne stampare il testo nel PDF (da 1 a 4); lascialo vuoto per il valore predefinito.
+				— su quante colonne stampare il testo nel PDF (da 1 a 4); se lasci vuoto il campo, vale il numero predefinito.
 			</li>
 
 			<li>
 				<strong>Categoria</strong>
-				— la cartella in cui vive la canzone; viene usata anche per raggruppare i brani nell'indice del PDF.
+				— la cartella che contiene la canzone; serve anche a raggruppare le canzoni nell'indice del PDF.
 			</li>
 		</ul>
-		<p>Il corpo della canzone si modifica con due schede:</p>
+		<p>Testo e accordi si modificano in due schede:</p>
 		<ul>
 			<li>
 				<strong>Editor visuale</strong> — scrivi il testo e posizioni gli accordi sopra le parole
-				riga per riga, senza conoscere la sintassi.
+				riga per riga, senza bisogno di conoscere la sintassi ChordPro.
 			</li>
 			<li>
-				<strong>ChordPro</strong> — il testo grezzo in formato ChordPro (accordi tra
-				<code>[ ]</code>, direttive tra <code>{`{ }`}</code>) per chi preferisce scrivere a mano. Le
+				<strong>ChordPro</strong> — il sorgente in formato ChordPro (accordi tra
+				<code>[ ]</code>, direttive tra <code>{`{ }`}</code>) per chi preferisce modificarlo
+				direttamente. Le
 				due schede sono sincronizzate.
 			</li>
 		</ul>
 		<p>
-			L'indicatore <strong>● Modifiche non salvate</strong> compare quando ci sono cambiamenti non
-			ancora salvati; se provi a uscire dalla pagina ti viene chiesta conferma.
+			L'indicatore <strong>● Modifiche non salvate</strong> compare quando hai cambiato qualcosa senza
+			salvare; se provi a uscire dalla pagina ti viene chiesta conferma.
 		</p>
 	</section>
 
 	<section id="accordi">
 		<h3>Strumenti per gli accordi</h3>
-		<p>Nella barra delle schede ci sono tre comandi che agiscono su tutti gli accordi del brano:</p>
+		<p>Nella barra delle schede ci sono tre comandi che cambiano tutti gli accordi della canzone:</p>
 		<ul>
 			<li>
-				<strong>A→La</strong> — converte la notazione dall'inglese (A, B, C…) al latino (La, Si,
-				Do…).
+				<strong>A→La</strong> — converte gli accordi dalla notazione anglosassone (A, B, C…) a
+				quella latina (La, Si, Do…).
 			</li>
-			<li><strong>−1</strong> — traspone tutti gli accordi un semitono più in basso.</li>
-			<li><strong>+1</strong> — traspone tutti gli accordi un semitono più in alto.</li>
+			<li><strong>−1</strong> — abbassa tutti gli accordi di un semitono.</li>
+			<li><strong>+1</strong> — alza tutti gli accordi di un semitono.</li>
 		</ul>
 	</section>
 
 	<section id="categorie">
 		<h3>Categorie</h3>
 		<p>
-			Dalla voce <strong>Categorie</strong> del menu gestisci le cartelle in cui sono organizzate le
-			canzoni. Le modifiche si riflettono direttamente sul filesystem. La categoria determina anche
-			il <code>{`{tag:…}`}</code> usato per raggruppare i brani nell'indice del PDF.
+			La voce <strong>Categorie</strong> del menu apre la pagina in cui gestisci le cartelle delle
+			canzoni. Ogni modifica fatta qui cambia subito cartelle e file. La categoria determina anche
+			il <code>{`{tag:…}`}</code> usato per raggruppare le canzoni nell'indice del PDF.
 		</p>
 		<dl>
 			<dt>Creare</dt>
@@ -142,10 +153,10 @@
 			</dd>
 			<dt>Riordinare</dt>
 			<dd>
-				Usa <strong>↑</strong>/<strong>↓</strong> sulla riga per cambiare l'ordine delle categorie.
-				L'ordine scelto vale ovunque (home, elenchi, selettori) e viene salvato nel file
-				<code>.categories.json</code> dentro <code>canzoni/</code>; le categorie non ancora elencate
-				lì vengono mostrate in coda in ordine alfabetico.
+				Premi <strong>↑</strong> o <strong>↓</strong> sulla riga per cambiare l'ordine delle categorie.
+				L'ordine scelto vale ovunque (pagina iniziale, elenchi, menu a tendina) e viene salvato nel
+				file <code>.categories.json</code> dentro <code>canzoni/</code>; le categorie che non sono
+				ancora nel file compaiono in fondo, in ordine alfabetico.
 			</dd>
 			<dt>Eliminare</dt>
 			<dd>
@@ -159,7 +170,8 @@
 	<section id="canzonieri">
 		<h3>Canzonieri</h3>
 		<p>
-			Dalla voce <strong>Canzonieri</strong> del menu gestisci le raccolte. La tabella elenca i
+			La voce <strong>Canzonieri</strong> del menu apre la pagina in cui gestisci le raccolte. La
+			tabella elenca i
 			canzonieri esistenti con il numero di canzoni di ciascuno.
 		</p>
 		<dl>
@@ -170,24 +182,23 @@
 			</dd>
 			<dt>Comporre</dt>
 			<dd>
-				Apri un canzoniere: a sinistra c'è l'elenco delle canzoni incluse, a destra il selettore di
-				tutte le canzoni disponibili. Premi <strong>＋</strong> per aggiungerne una, oppure cerca per
-				titolo nel campo di ricerca.
+				Apri un canzoniere: a sinistra c'è l'elenco delle canzoni incluse; a destra, sotto
+				<strong>Aggiungi canzoni</strong>, ci sono tutte le altre. Clicca su una canzone per aggiungerla; il campo
+				di ricerca filtra l'elenco per titolo.
 			</dd>
-			<dt>Ordinare e rimuovere</dt>
+			<dt>Ordinare e togliere</dt>
 			<dd>
-				Nell'elenco a sinistra usa <strong>↑</strong>/<strong>↓</strong> per cambiare l'ordine delle
-				canzoni e <strong>✕</strong> per togliere un brano. Una canzone marcata
-				<span class="warn">⚠︎</span> indica un file non più trovato.
+				Nell'elenco a sinistra premi <strong>↑</strong> o <strong>↓</strong> per cambiare l'ordine
+				delle canzoni e <strong>✕</strong> per togliere una canzone. Il segno
+				<span class="warn">⚠︎</span> accanto a una canzone vuol dire che il suo file non c'è più.
 			</dd>
 			<dt>Salvare</dt>
 			<dd>
-				Le modifiche al canzoniere non sono automatiche: premi <strong>Salva</strong> in alto per
-				memorizzarle.
+				Le modifiche al canzoniere non si salvano da sole: premi <strong>Salva</strong> in alto.
 			</dd>
 			<dt>Eliminare</dt>
 			<dd>
-				Dalla tabella dei canzonieri usa <strong>Elimina</strong> sulla riga; ti viene chiesta
+				Nella tabella dei canzonieri premi <strong>Elimina</strong> sulla riga; ti viene chiesta
 				conferma.
 			</dd>
 		</dl>

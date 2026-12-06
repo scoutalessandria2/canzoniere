@@ -4,9 +4,15 @@
 	interface Props {
 		name: string;
 		scale?: number;
+		/** Tooltip of the placeholder shown when the chord has no diagram. */
+		unknownTitle?: string;
 	}
 
-	let { name, scale = 2.4 }: Props = $props();
+	let {
+		name,
+		scale = 2.4,
+		unknownTitle = 'Per questo accordo non ho un diagramma.'
+	}: Props = $props();
 
 	// Geometry mirrors ChordPro's PDF renderer (ChordPro::Output::PDF::StringDiagram)
 	// with the values from this project's final chordpro config, so the diagram is
@@ -151,7 +157,7 @@
 {:else}
 	<div
 		class="unknown"
-		title="ChordPro non ha un diagramma per questo accordo: nel PDF non comparirà"
+		title={unknownTitle}
 		data-testid="chord-diagram-unknown"
 		data-chord={name}
 	>

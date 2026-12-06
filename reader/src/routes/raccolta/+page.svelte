@@ -171,13 +171,13 @@
 {:else}
 	<h1>Crea una scaletta</h1>
 	<p class="intro">
-		Scegli i canti, poi condividi il link: chi lo riceve vede la stessa scaletta, senza installare
+		Scegli le canzoni, poi condividi il link: chi lo riceve vede la stessa scaletta, senza installare
 		nulla.
 	</p>
 
 	<div class="bar receive">
-		<button class="btn" onclick={() => showScanner = true}>📷 Inquadra un QR</button>
-		<span class="receive-hint">Ricevi una scaletta o un canzoniere da un altro telefono.</span>
+		<button class="btn" onclick={() => showScanner = true}>📷 Inquadra un QR code</button>
+		<span class="receive-hint">Per ricevere una scaletta o un canzoniere da un altro telefono.</span>
 	</div>
 
 	<input class="titolo" placeholder="Titolo (facoltativo)" bind:value={title} />
@@ -192,7 +192,7 @@
 					<span class="row-tools">
 						<button onclick={() => move(i, -1)} disabled={i === 0} aria-label="Sposta su">↑</button>
 						<button onclick={() => move(i, 1)} disabled={i === selected.length - 1} aria-label="Sposta giù">↓</button>
-						<button onclick={() => toggle(song)} aria-label="Rimuovi">✕</button>
+						<button onclick={() => toggle(song)} aria-label="Togli «{song.title}» dalla scaletta">✕</button>
 					</span>
 				</li>
 			{/each}
@@ -202,16 +202,16 @@
 			<button class="btn" onclick={() => showQr = true}>⊞ QR code</button>
 		</div>
 		<p class="prefs-hint">
-			Il link e il QR includono le tue personalizzazioni dei canti scelti: tonalità, accordi
-			semplici, velocità di scorrimento.
+			Il link e il QR code includono anche le impostazioni di ogni canzone: tonalità, accordi
+			semplici e velocità di scorrimento.
 		</p>
 		<p class="prefs-hint">
 			La scaletta resta su questo telefono: la ritrovi nel menu, sotto «Scalette temporanee».
 		</p>
 	{/if}
 
-	<h2>Aggiungi canti</h2>
-	<SearchBox bind:value={query} placeholder="Cerca un canto… (#tag per filtrare)" />
+	<h2>Aggiungi canzoni</h2>
+	<SearchBox bind:value={query} placeholder="Cerca una canzone… (anche per #tag)" />
 	<ul class="songs">
 		{#each results as song (song.category + '/' + song.slug)}
 			<li>
@@ -226,7 +226,7 @@
 				</button>
 			</li>
 		{:else}
-			{#if query.trim() !== ''}<li class="none">Nessun canto trovato.</li>{/if}
+			{#if query.trim() !== ''}<li class="none">Nessuna canzone trovata.</li>{/if}
 		{/each}
 	</ul>
 {/if}
@@ -243,7 +243,7 @@
 		title={title.trim() || 'Scaletta'}
 		url={shareUrl()}
 		label="QR code della scaletta"
-		hint="Inquadra con la fotocamera di un altro telefono: si apre la stessa scaletta, con le personalizzazioni di chi la condivide."
+		hint="Inquadra il codice con la fotocamera di un altro telefono: lì si apre la stessa scaletta, e ogni canzone ha le stesse impostazioni."
 		onclose={() => showQr = false}
 	/>
 {/if}

@@ -33,7 +33,7 @@
 					})
 				});
 			} catch {
-				throw new Error('Impossibile raggiungere il servizio: controlla la connessione e riprova.');
+				throw new Error('Non riesco a inviare le modifiche: controlla la connessione e riprova.');
 			}
 			if (res.status === 401) {
 				throw new Error('Password errata.');
@@ -41,14 +41,16 @@
 			if (res.status === 429) {
 				throw new Error('Troppi invii ravvicinati: aspetta un minuto e riprova.');
 			}
+			if (res.status === 502) {
+				throw new Error(
+					'Non ho potuto aprire la richiesta di integrazione su GitHub. Le modifiche restano in coda: riprova tra qualche minuto.'
+				);
+			}
+			if (res.status === 503) {
+				throw new Error("Non posso inviare le modifiche: sul server manca la password dell'editor.");
+			}
 			if (!res.ok) {
-				let detail = '';
-				try {
-					detail = (await res.json() as { error?: string }).error ?? '';
-				} catch {
-					// non-JSON error body: keep the generic message
-				}
-				throw new Error(detail || `Invio non riuscito (HTTP ${res.status}).`);
+				throw new Error(`Invio non riuscito (errore ${res.status}).`);
 			}
 			prUrl = (await res.json() as { pullRequestUrl: string }).pullRequestUrl;
 			localStorage.setItem('editor:key', key.trim());
@@ -63,7 +65,7 @@
 	}
 
 	function discard(path: string, title: string) {
-		if (confirm(`Scartare le modifiche a "${title}"?`)) removePending(path);
+		if (confirm(`Scartare le modifiche a «${title}»?`)) removePending(path);
 	}
 
 	function formatWhen(ts: number): string {
@@ -88,22 +90,22 @@
 {#if !online}
 	<div class="card">
 		<p>
-			Questa pagina serve nell'editor online. In locale le modifiche si salvano direttamente nel
-			repository.
+			Questa pagina serve solo nell'editor online: in locale ogni modifica viene salvata subito nei file
+			del repository.
 		</p>
 	</div>
 {:else if prUrl}
 	<div class="card">
 		<p class="done">✅ Modifiche inviate!</p>
 		<p>
-			È stata aperta una richiesta di integrazione: verrà rivista e pubblicata.
-			<a href={prUrl} target="_blank" rel="noopener">Seguila qui</a>.
+			Ho aperto una richiesta di integrazione: dopo la revisione, le modifiche verranno pubblicate.
+			<a href={prUrl} target="_blank" rel="noopener">Segui la richiesta su GitHub</a>.
 		</p>
 		<a class="btn" href="{resolve('/')}">Torna alle canzoni</a>
 	</div>
 {:else if pendingSongs().length === 0}
 	<div class="card">
-		<p>Nessuna modifica in attesa. Apri una canzone, modificala e salvala: la ritrovi qui.</p>
+		<p>Nessuna modifica in coda. Apri una canzone, modificala e salvala: la ritrovi qui.</p>
 		<a class="btn" href="{resolve('/')}">Vai alle canzoni</a>
 	</div>
 {:else}
@@ -113,7 +115,7 @@
 				<tr>
 					<th>Canzone</th>
 					<th class="file-col">File</th>
-					<th>Salvata</th>
+					<th>Ultimo salvataggio</th>
 					<th></th>
 				</tr>
 			</thead>

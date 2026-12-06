@@ -112,7 +112,7 @@
 	{#if extra === ''}
 		<p class="hint">Scegli cosa aggiungere e guarda quale dito si sposta.</p>
 	{:else if changes.length === 0}
-		<p class="hint">Su questa fondamentale la posizione non cambia: cambiano solo le note che lasci suonare.</p>
+		<p class="hint">Con questa fondamentale il diagramma resta uguale a quello della triade: nessun dito si sposta.</p>
 	{:else}
 		<ul class="changes">
 			{#each changes as c (c.string)}

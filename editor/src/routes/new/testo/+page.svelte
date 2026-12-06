@@ -7,6 +7,7 @@
 	import { online } from '#lib/online.js';
 	import { savePending } from '#lib/pending.svelte.js';
 	import { slugify } from '#lib/slug.js';
+	import { responseError } from '#lib/http.js';
 	import TagInput from '#lib/components/TagInput.svelte';
 
 	let { data } = $props();
@@ -83,10 +84,10 @@
 				headers: { 'content-type': 'application/json' },
 				body: JSON.stringify({ category, file, content })
 			});
-			if (!res.ok) throw new Error(await res.text());
+			if (!res.ok) throw new Error(await responseError(res));
 			await goto(resolve(`edit/${encodeURIComponent(category)}/${encodeURIComponent(file)}`));
 		} catch(e) {
-			status = `Errore: ${e instanceof Error ? e.message : e}`;
+			status = `Non ho potuto salvare la canzone: ${e instanceof Error ? e.message : e}`;
 		} finally {
 			saving = false;
 		}
@@ -96,7 +97,7 @@
 <h2>Aggiungi un testo</h2>
 
 <p class="intro">
-	Scrivi il titolo e incolla il testo così com'è: gli accordi non servono, chi li conosce potrà
+	Scrivi il titolo e incolla il testo così com'è. Gli accordi non servono: chi li conosce potrà
 	aggiungerli dopo. Se sai già usare ChordPro puoi aprire direttamente
 	<a href={fullEditorHref} data-testid="full-editor">l'editor completo</a>.
 </p>
@@ -122,7 +123,7 @@
 		</label>
 		<label
 			class="tags-field"
-			title="Tag liberi per la ricerca nel reader (es. #omelia). Suggerisce quelli già usati."
+			title="Tag liberi per la ricerca nel reader (es. #omelia). Mentre scrivi, compaiono quelli già usati."
 		>
 			<span class="lbl">Tag</span>
 			<TagInput bind:tags={labels} suggestions={data.allTags} />
@@ -141,13 +142,13 @@
 				data-testid="simple-columns"
 			/>
 		</label>
-		<label title="Velocità iniziale dello scorrimento automatico nel reader (1–10). Vuoto = predefinito.">
-			<span class="lbl">Scorrimento</span>
+		<label title="Velocità iniziale dello scorrimento automatico nel reader, da 1 a 10. Se lasci vuoto il campo, il reader usa quella predefinita.">
+			<span class="lbl">Velocità di scorrimento</span>
 			<input
 				type="number"
 				min="1"
 				max="10"
-				placeholder="auto"
+				placeholder="predefinita"
 				value={scroll ?? ''}
 				oninput={(e) => {
 					const v = parseInt(e.currentTarget.value, 10);

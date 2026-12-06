@@ -49,7 +49,7 @@
 </script>
 
 <nav class="crumbs">
-	<a href="{resolve('/')}">Categorie</a>
+	<a href="{resolve('/')}">Canzoni</a>
 	/ 
 
 	<a
@@ -61,12 +61,11 @@
 
 {#if pauseImport === 'applied'}
 	<p class="notice" data-testid="pause-import">
-		Tempi proposti dal reader: controlla le pause e salva.
+		Ho inserito come pause i tempi che hai proposto dal reader: controllale e salva la canzone.
 	</p>
 {:else if pauseImport === 'stale'}
 	<p class="notice error" data-testid="pause-import-error">
-		La canzone è cambiata da quando i tempi sono stati imparati: imparali di nuovo sul reader
-		aggiornato.
+		La canzone è cambiata dopo che hai corretto i tempi: aggiorna il reader e correggili di nuovo.
 	</p>
 {/if}
 

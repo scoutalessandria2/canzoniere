@@ -1,4 +1,5 @@
 import { error } from '@sveltejs/kit';
+import { categoryLabel } from '@canzoniere/shared/categories';
 import { listCategorySummaries, writeSong, songExists } from '#lib/server/songs.js';
 import type { RequestHandler } from './$types';
 
@@ -12,7 +13,10 @@ export const POST: RequestHandler = async ({ request }) => {
 		error(400, 'category, file and content are required');
 	}
 	if (await songExists(category, file)) {
-		error(409, `${category}/${file} already exists`);
+		error(
+			409,
+			`La categoria «${categoryLabel(category)}» contiene già il file «${file}»: cambia il titolo della canzone.`
+		);
 	}
 	await writeSong(category, file, content);
 	return Response.json({ ok: true, category, file }, { status: 201 });

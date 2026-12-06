@@ -608,7 +608,7 @@
 
 		<div class="group" aria-label="Velocità di scorrimento">
 			<button onclick={() => bumpScrollSpeed(-1)} aria-label="Scorri più lentamente">−</button>
-			<button class="value" aria-label="Velocità di scorrimento" disabled>{scrollSpeed}</button>
+			<button class="value" aria-label="Velocità di scorrimento: {scrollSpeed}" disabled>{scrollSpeed}</button>
 			<button onclick={() => bumpScrollSpeed(1)} aria-label="Scorri più velocemente">+</button>
 		</div>
 
@@ -619,15 +619,15 @@
 		<button
 			class:active={learning}
 			aria-pressed={learning}
-			aria-label="Impara i tempi"
+			aria-label="Correggi i tempi"
 			onclick={() => learning = !learning}
-			title="Mentre scorre, torna indietro o tieni fermo il testo dove la musica si ferma: il canto lo ricorda"
-		>⏱ Impara</button>
+			title="Mentre il testo scorre, trascinalo indietro o tienilo fermo dove la musica si ferma: salvo i tempi solo su questo dispositivo"
+		>⏱ Correggi</button>
 	{:else}
 		<div class="group" aria-label="Trasposizione">
 			<button
 				onclick={() => bumpTranspose(-1)}
-				aria-label="Trasponi un semitono in giù"
+				aria-label="Abbassa di un semitono"
 			>−</button>
 
 			<button
@@ -639,7 +639,7 @@
 
 			<button
 				onclick={() => bumpTranspose(1)}
-				aria-label="Trasponi un semitono in su"
+				aria-label="Alza di un semitono"
 			>+</button>
 		</div>
 
@@ -687,7 +687,7 @@
 
 		<div class="row">
 			<span class="lbl">Testo</span>
-			<div class="group" aria-label="Dimensione testo">
+			<div class="group" aria-label="Dimensione del testo">
 				<button
 					onclick={() => fontSize = Math.max(FONT_MIN, fontSize - 1)}
 					disabled={fontSize <= FONT_MIN}
@@ -699,7 +699,7 @@
 					class:active={fontSize !== FONT_DEFAULT}
 					onclick={() => fontSize = FONT_DEFAULT}
 					title="Ripristina la dimensione predefinita"
-					aria-label="Dimensione del testo {fontSize}, tocca per ripristinare"
+					aria-label="Dimensione del testo: {fontSize}. Tocca per tornare a quella predefinita"
 				>{fontSize}</button>
 
 				<button
@@ -713,7 +713,7 @@
 		{#if fitted}
 			<p class="notice" role="status">
 				<span aria-hidden="true">↔</span>
-				Testo ridotto a {appliedSize} per stare nella larghezza dello schermo: più grande non ci sta.
+				Ho ridotto il testo a {appliedSize} perché le righe più lunghe entrino nello schermo: più grande non ci starebbero.
 			</p>
 		{/if}
 
@@ -750,17 +750,17 @@
 					🎓 Studia
 					<span class="hint">
 						{progress.missing.length === 0
-							? '· accordi tutti tuoi'
+							? '· sai già tutti gli accordi'
 							: `· ${progress.missing.length} ${progress.missing.length === 1 ? 'accordo' : 'accordi'} da imparare`}
 					</span>
 				</button>
 			{/if}
 
 			{#if devicePauses}
-				<button onclick={resetPauses} title="Torna ai tempi del canzoniere">⏱ Azzera tempi</button>
+				<button onclick={resetPauses} title="Elimina i tempi salvati su questo dispositivo">⏱ Ripristina i tempi originali</button>
 				{#if !samePauses(devicePauses, officialPauses)}
 					<a class="propose" data-sveltekit-reload href={proposalHref(data.song.category, data.song.slug, song, devicePauses)}>
-						⏱ Proponi questi tempi
+						⏱ Proponi i tuoi tempi
 					</a>
 				{/if}
 			{/if}
@@ -800,7 +800,7 @@
 {#if showDiagrams}
 	<div class="diagrams" role="dialog" aria-label="Diagrammi degli accordi">
 		<div class="diagrams-head">
-			<span>Accordi del canto</span>
+			<span>Accordi della canzone</span>
 
 			<button
 				class="close"
@@ -817,9 +817,9 @@
 {/if}
 
 {#if showNote}
-	<div class="note-sheet" role="dialog" aria-label="Note sul canto">
+	<div class="note-sheet" role="dialog" aria-label="Note sulla canzone">
 		<div class="note-head">
-			<span>Note sul canto</span>
+			<span>Note sulla canzone</span>
 
 			<button
 				class="close"
@@ -831,7 +831,7 @@
 		<textarea
 			bind:value={note}
 			rows="5"
-			placeholder="Intro, chi canta cosa, pennata… le note restano su questo dispositivo."
+			placeholder="Per esempio: intro, chi canta cosa, pennata… Quello che scrivi resta su questo dispositivo."
 			autofocus={!hasNote}
 		></textarea>
 	</div>
@@ -851,7 +851,7 @@
 			</div>
 			<div class="copilot-row">
 				<span class="copilot-lbl">Poi</span>
-				<span class="copilot-next-chords">{nextChords.join('  ') || 'fine del canto'}</span>
+				<span class="copilot-next-chords">{nextChords.join('  ') || 'fine della canzone'}</span>
 			</div>
 		</div>
 		{#if diagramChords.length > 0}
@@ -876,7 +876,7 @@
 
 <p class="feedback">
 	<a
-		href={resolve(`suggerimenti/?canto=${encodeURIComponent(data.song.title)}`)}
+		href={resolve(`suggerimenti/?canzone=${encodeURIComponent(data.song.title)}`)}
 	>💬 Segnala un errore o proponi una modifica</a>
 </p>
 

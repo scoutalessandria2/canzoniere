@@ -46,7 +46,7 @@
 
 {#if data.book.missing.length > 0}
 	<p class="missing">
-		Voci non trovate: {data.book.missing.join(', ')}
+		Non trovo più queste canzoni: {data.book.missing.join(', ')}
 	</p>
 {/if}
 
@@ -55,7 +55,7 @@
 		title={data.book.label}
 		url={shareUrl()}
 		label="QR code del canzoniere"
-		hint="Inquadra con la fotocamera di un altro telefono: si apre lo stesso canzoniere."
+		hint="Inquadra il codice con la fotocamera di un altro telefono: lì si apre lo stesso canzoniere."
 		onclose={() => showQr = false}
 	/>
 {/if}

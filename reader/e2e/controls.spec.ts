@@ -18,11 +18,11 @@ test('the bar keeps its height and swaps its buttons while scrolling', async ({ 
 	await expect(page.getByRole('button', { name: 'Aspetto' })).toBeVisible();
 	await page.getByRole('button', { name: '▶ Scorri' }).click();
 	await expect(page.getByRole('button', { name: 'Aspetto' })).toHaveCount(0);
-	await expect(page.getByRole('button', { name: 'Trasponi un semitono in su' })).toHaveCount(0);
+	await expect(page.getByRole('button', { name: 'Alza di un semitono' })).toHaveCount(0);
 	await expect(page.getByRole('button', { name: 'Scorri più velocemente' })).toBeVisible();
 	expect(await barHeight(page)).toBe(stopped);
 	await page.getByRole('button', { name: '⏸ Ferma' }).click();
-	await expect(page.getByRole('button', { name: 'Trasponi un semitono in su' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Alza di un semitono' })).toBeVisible();
 });
 
 test('the Aa panel picks one chord mode out of three', async ({ page }) => {
@@ -42,15 +42,15 @@ test('the menus close when scrolling starts or another one opens', async ({ page
 	await page.getByRole('button', { name: 'Altre azioni' }).click();
 	await expect(page.getByRole('dialog', { name: 'Aspetto' })).toHaveCount(0);
 	await page.getByRole('dialog', { name: 'Altre azioni' }).getByRole('button', { name: /nota/ }).click();
-	await expect(page.getByRole('dialog', { name: 'Note sul canto' })).toBeVisible();
+	await expect(page.getByRole('dialog', { name: 'Note sulla canzone' })).toBeVisible();
 	await page.getByRole('button', { name: 'Aspetto' }).click();
-	await expect(page.getByRole('dialog', { name: 'Note sul canto' })).toHaveCount(0);
+	await expect(page.getByRole('dialog', { name: 'Note sulla canzone' })).toHaveCount(0);
 	await page.getByRole('button', { name: '▶ Scorri' }).click();
 	await expect(page.getByRole('dialog', { name: 'Aspetto' })).toHaveCount(0);
 });
 
 test('a key shift stays in sight while scrolling', async ({ page }) => {
-	await page.getByRole('button', { name: 'Trasponi un semitono in su' }).click({ clickCount: 2 });
+	await page.getByRole('button', { name: 'Alza di un semitono' }).click({ clickCount: 2 });
 	await page.getByRole('button', { name: '▶ Scorri' }).click();
 	await expect(page.locator('.controls .key')).toHaveText('+2');
 });
@@ -69,11 +69,11 @@ test('the Aa panel shows the text size and says when the width holds it back', a
 	const bigger = panel.getByRole('button', { name: 'Testo più grande' });
 	const notice = panel.getByRole('status');
 	// the song's longest row does not fit a phone at the default size
-	await expect(notice).toContainText('larghezza dello schermo');
+	await expect(notice).toContainText('entrino nello schermo');
 	while (await bigger.isEnabled()) await bigger.click();
-	await expect(panel.getByRole('button', { name: /Dimensione del testo 26/ })).toBeVisible();
+	await expect(panel.getByRole('button', { name: /Dimensione del testo: 26/ })).toBeVisible();
 	await panel.getByRole('button', { name: /Dimensione del testo/ }).click();
-	await expect(panel.getByRole('button', { name: /Dimensione del testo 16/ })).toBeVisible();
+	await expect(panel.getByRole('button', { name: /Dimensione del testo: 16/ })).toBeVisible();
 	await expect(bigger).toBeEnabled();
 	await page.setViewportSize({ width: 1200, height: 800 });
 	await expect(notice).toHaveCount(0);

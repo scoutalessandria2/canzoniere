@@ -9,10 +9,10 @@ export const GET: RequestHandler = async () => {
 export const POST: RequestHandler = async ({ request }) => {
 	const { name, entries } = await request.json();
 	if (typeof name !== 'string' || !/^[\w-]+$/.test(name)) {
-		error(400, 'nome non valido: usa lettere, numeri, trattini e underscore');
+		error(400, 'Nome non valido: usa solo lettere senza accenti, numeri, spazi, trattini (-) e trattini bassi (_).');
 	}
 	if (await songbookExists(name)) {
-		error(409, `il canzoniere "${name}" esiste già`);
+		error(409, `Esiste già un canzoniere «${name}».`);
 	}
 	await writeSongbook(name, Array.isArray(entries) ? entries : []);
 	return Response.json({ ok: true, name }, { status: 201 });

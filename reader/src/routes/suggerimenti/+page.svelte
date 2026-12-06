@@ -10,11 +10,11 @@
 	let issueUrl = $state('');
 	let error = $state('');
 
-	// The song comes from the ?canto= query param. Client-side navigation can
+	// The song comes from the ?canzone= query param. Client-side navigation can
 	// land on this route without remounting it (song page link, then the menu
 	// entry), so the field follows the URL instead of being read once on mount.
 	$effect(() => {
-		song = page.url.searchParams.get('canto') ?? '';
+		song = page.url.searchParams.get('canzone') ?? '';
 	});
 
 	async function submit(event: SubmitEvent) {
@@ -41,19 +41,19 @@
 	}
 </script>
 
-<svelte:head><title>Suggerimenti — Canzoniere Alessandria 2</title></svelte:head>
+<svelte:head><title>Commenti e suggerimenti — Canzoniere Alessandria 2</title></svelte:head>
 <nav><a href="{resolve('/')}">← Canzoniere</a></nav>
 <h1>Commenti e suggerimenti</h1>
 <p class="intro">
-	Un errore in un testo, un accordo sbagliato, un canto che manca: scrivilo qui e arriva dritto a
-	chi cura il canzoniere.
+	Un errore in un testo, un accordo sbagliato, una canzone che manca: scrivilo qui e il messaggio arriva
+	direttamente a chi cura il canzoniere.
 </p>
 
 {#if issueUrl}
 	<div class="card">
 		<p class="done">✅ Grazie, suggerimento inviato!</p>
 		<p class="what">
-			È stato registrato ed è consultabile
+			Puoi seguirlo
 			<a href={issueUrl} target="_blank" rel="noopener">qui</a>.
 		</p>
 		<button class="secondary" onclick={reset}>Invia un altro suggerimento</button>
@@ -61,8 +61,8 @@
 {:else}
 	<form class="card" onsubmit={submit}>
 		<label>
-			Canto (se riguarda un canto)
-			<input type="text" bind:value={song} placeholder="Titolo del canto" maxlength="120" />
+			Canzone (facoltativa)
+			<input type="text" bind:value={song} placeholder="Titolo della canzone" maxlength="120" />
 		</label>
 		<label>
 			Il tuo nome (facoltativo)
