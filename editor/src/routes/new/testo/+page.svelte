@@ -143,7 +143,7 @@
 			/>
 		</label>
 		<label title="Velocità iniziale dello scorrimento automatico nel reader, da 1 a 10. Se lasci vuoto il campo, il reader usa quella predefinita.">
-			<span class="lbl">Velocità di scorrimento</span>
+			<span class="lbl">Velocità</span>
 			<input
 				type="number"
 				min="1"
