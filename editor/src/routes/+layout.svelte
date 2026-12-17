@@ -28,6 +28,12 @@
 	{@render children()}
 </main>
 
+<footer class="footer">
+	<a href="https://github.com/scoutalessandria2/canzoniere" target="_blank" rel="noopener noreferrer">
+		Codice sorgente su GitHub
+	</a>
+</footer>
+
 <style>
 	:global(*) {
 		box-sizing: border-box;
@@ -81,6 +87,17 @@
 		max-width: 1100px;
 		margin: 0 auto;
 		padding: var(--space-8);
+	}
+	.footer {
+		text-align: center;
+		padding: var(--space-4) var(--space-8) calc(env(safe-area-inset-bottom) + var(--space-8));
+		font-size: var(--text-sm);
+	}
+	.footer a {
+		color: var(--muted);
+	}
+	.footer a:hover {
+		color: var(--link);
 	}
 	:global(button) {
 		font: inherit;
