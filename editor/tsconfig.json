@@ -1,9 +1,14 @@
 {
 	"extends": "$app/tsconfig",
+	// TypeScript 7 type-checks .svelte files only through this mapper.
+	"contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
 	"compilerOptions": {
 		"rewriteRelativeImportExtensions": true,
 		"sourceMap": true,
-		"strict": true
+		"strict": true,
+		// The Svelte files of ../shared carry a `svelte` type reference, and
+		// shared/ has no node_modules of its own: it resolves from this app.
+		"typeRoots": ["./node_modules/@types", "./node_modules"]
 	},
 	"include": [
 		"src"
