@@ -5,6 +5,8 @@ screenshot in public/screenshots/ e il logo del gruppo in public/icons/.
 """
 
 import datetime
+import html
+import json
 import os
 import pathlib
 import shutil
@@ -21,26 +23,24 @@ MESI = [
 
 def event_section() -> str:
     events = []
-    for txt in sorted((ROOT / "canzonieri").glob("*.txt")):
-        name = txt.stem
-        display = name.replace("_", " ")
-        display = display[:1].upper() + display[1:]
-        events.append((name, display))
+    for path in sorted((ROOT / "scalette").glob("*.json")):
+        title = json.loads(path.read_text(encoding="utf-8"))["title"]
+        events.append((path.stem, html.escape(title)))
 
     if not events:
         return ""
 
     items = "\n".join(
-        f'                    <li><a class="event-link" href="canzonieri/{name}.pdf" download>'
-        f'🗓️ {display}<span class="dl">PDF</span></a></li>'
-        for name, display in events
+        f'                    <li><a class="event-link" href="scalette/{name}.pdf" download>'
+        f'🗓️ {title}<span class="dl">PDF</span></a></li>'
+        for name, title in events
     )
     return f"""
-        <section class="section" id="eventi">
+        <section class="section" id="scalette-pdf">
             <div class="wrap">
                 <p class="eyebrow">Per le occasioni</p>
-                <h2>Canzonieri per eventi</h2>
-                <p>Selezioni di canzoni pronte da stampare per uscite, campi e celebrazioni.</p>
+                <h2>Scalette da stampare</h2>
+                <p>Le scalette preparate dal gruppo per uscite, campi e celebrazioni.</p>
                 <ul class="event-grid">
 {items}
                 </ul>

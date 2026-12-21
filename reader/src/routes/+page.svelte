@@ -4,7 +4,7 @@
 	import { browser } from '$app/env';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { allSongs, categories, songbooks, findSong, type SongRef } from '#lib/data.js';
+	import { allSongs, categories, setlists, findSong, type SongRef } from '#lib/data.js';
 	import { parseQuery, matchesQuery } from '#lib/search.js';
 	import { loadFavorites } from '#lib/favorites.js';
 	import SearchBox from '#lib/components/SearchBox.svelte';
@@ -89,13 +89,13 @@
 		{/each}
 	</div>
 
-	{#if songbooks.length > 0}
-		<h2>Canzonieri per eventi</h2>
+	{#if setlists.length > 0}
+		<h2>Scalette</h2>
 		<div class="grid">
-			{#each songbooks as book (book.name)}
-				<a class="card" href={resolve(`k/${book.name}/`)}>
-					<span class="label">🗓️ {book.label}</span>
-					<span class="count">{book.songs.length} {book.songs.length === 1 ? 'canzone' : 'canzoni'}</span>
+			{#each setlists as setlist (setlist.name)}
+				<a class="card" href={resolve(`k/${setlist.name}/`)}>
+					<span class="label">🗓️ {setlist.title}</span>
+					<span class="count">{setlist.songs.length} {setlist.songs.length === 1 ? 'canzone' : 'canzoni'}</span>
 				</a>
 			{/each}
 		</div>

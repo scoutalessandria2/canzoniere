@@ -54,19 +54,19 @@ jobs:
 
     - name: Prepare public directory
       run: |
-        mkdir -p public/canzonieri
+        mkdir -p public/scalette
         cp canzoniere.pdf public/
         cp -r reader/build public/app
         cp -r editor/build public/editor
 
-    - name: Build event songbooks
+    - name: Build setlist PDFs
       run: |
         shopt -s nullglob
-        for txt in canzonieri/*.txt; do
-          name=$(basename "$txt" .txt)
+        for json in scalette/*.json; do
+          name=$(basename "$json" .json)
           ./printer/printer \
-            -input="$txt" \
-            -output="public/canzonieri/${name}.pdf" \
+            -input="$json" \
+            -output="public/scalette/${name}.pdf" \
             -songs=canzoni \
             -dedup-chorus
           echo "Built: ${name}.pdf"

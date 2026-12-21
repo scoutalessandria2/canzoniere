@@ -18,7 +18,7 @@ export default defineConfig({
 		})
 	],
 	server: {
-		// Songs (../canzoni), songbooks (../canzonieri) and the shared editor
+		// Songs (../canzoni), setlists (../scalette) and the shared editor
 		// lib live outside the app root.
 		fs: { allow: ['..'] }
 	}

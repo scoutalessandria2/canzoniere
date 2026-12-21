@@ -2,6 +2,8 @@ package main
 
 import (
 	"bufio"
+	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"os"
@@ -21,6 +23,9 @@ const (
 	marginB    = 15.0
 	colGap     = 8.0
 	colW       = (pageW - marginL - marginR - colGap) / 2
+	headSize   = 16.0
+	headLineH  = 8.0
+	headGap    = 4.0
 	titleSize  = 11.0
 	bodySize   = 9.0
 	titleLineH = 6.0
@@ -113,22 +118,36 @@ func parseSong(path string) (*Song, error) {
 	return song, scanner.Err()
 }
 
-func loadAllSongs(songDir string) (map[string]*Song, error) {
-	songs := make(map[string]*Song)
-	err := filepath.Walk(songDir, func(path string, info os.FileInfo, err error) error {
-		if err != nil || info.IsDir() || !strings.HasSuffix(path, ".cho") {
-			return err
+// Setlist is one file of scalette/: a title and the songs as paths relative
+// to the songs directory, in the order they are sung.
+type Setlist struct {
+	Title string   `json:"title"`
+	Songs []string `json:"songs"`
+}
+
+func loadSetlist(path string) (*Setlist, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	var s Setlist
+	if err := json.Unmarshal(data, &s); err != nil {
+		return nil, fmt.Errorf("%s: invalid JSON: %w", path, err)
+	}
+	s.Title = strings.TrimSpace(s.Title)
+	if s.Title == "" {
+		return nil, fmt.Errorf("%s: missing \"title\"", path)
+	}
+	if len(s.Songs) == 0 {
+		return nil, fmt.Errorf("%s: \"songs\" is empty", path)
+	}
+	for i, song := range s.Songs {
+		s.Songs[i] = strings.TrimSpace(song)
+		if !strings.HasSuffix(s.Songs[i], ".cho") {
+			return nil, fmt.Errorf("%s: song %d is not a .cho path: %q", path, i+1, song)
 		}
-		song, err := parseSong(path)
-		if err != nil {
-			return fmt.Errorf("parse %s: %w", path, err)
-		}
-		if song.Title != "" {
-			songs[strings.ToLower(song.Title)] = song
-		}
-		return nil
-	})
-	return songs, err
+	}
+	return &s, nil
 }
 
 type Layout struct {
@@ -136,11 +155,23 @@ type Layout struct {
 	tr   func(string) string
 	col  int
 	curY float64
+	// top is where the columns start on the current page: below the setlist
+	// title on the first page, at the top margin on the others.
+	top float64
 }
 
 func newLayout(pdf *gofpdf.Fpdf) *Layout {
 	tr := pdf.UnicodeTranslatorFromDescriptor("")
-	return &Layout{pdf: pdf, tr: tr, col: 0, curY: marginT}
+	return &Layout{pdf: pdf, tr: tr, col: 0, curY: marginT, top: marginT}
+}
+
+// writeHeading prints the setlist title across both columns of the first page.
+func (l *Layout) writeHeading(title string) {
+	l.pdf.SetFont("Helvetica", "B", headSize)
+	l.pdf.SetXY(marginL, marginT)
+	l.pdf.MultiCell(pageW-marginL-marginR, headLineH, l.tr(title), "", "C", false)
+	l.top = l.pdf.GetY() + headGap
+	l.curY = l.top
 }
 
 func (l *Layout) x() float64 {
@@ -153,8 +184,9 @@ func (l *Layout) nextCol() {
 	} else {
 		l.pdf.AddPage()
 		l.col = 0
+		l.top = marginT
 	}
-	l.curY = marginT
+	l.curY = l.top
 }
 
 func (l *Layout) ensureSpace(h float64) {
@@ -308,72 +340,35 @@ func mergeChorusRefs(song *Song) {
 }
 
 func main() {
-	input := flag.String("input", "", "txt file with song titles, one per line")
-	output := flag.String("output", "songbook.pdf", "output PDF path")
+	input := flag.String("input", "", "setlist JSON file (see scalette/)")
+	output := flag.String("output", "setlist.pdf", "output PDF path")
 	songDir := flag.String("songs", "canzoni", "directory containing .cho files")
 	dedupChorus := flag.Bool("dedup-chorus", false, "replace repeated identical choruses with Rit.")
 	flag.Parse()
 
 	if *input == "" {
-		fmt.Fprintln(os.Stderr, "usage: printer -input <titles.txt> [-output <out.pdf>] [-songs <dir>]")
+		fmt.Fprintln(os.Stderr, "usage: printer -input <setlist.json> [-output <out.pdf>] [-songs <dir>]")
 		os.Exit(1)
 	}
 
-	f, err := os.Open(*input)
+	setlist, err := loadSetlist(*input)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "open %s: %v\n", *input, err)
+		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
-	var titles []string
-	sc := bufio.NewScanner(f)
-	for sc.Scan() {
-		t := strings.TrimSpace(sc.Text())
-		if t != "" && !strings.HasPrefix(t, "#") {
-			titles = append(titles, t)
-		}
-	}
-	f.Close()
-	if err := sc.Err(); err != nil {
-		fmt.Fprintf(os.Stderr, "scan %s: %v\n", *input, err)
-		os.Exit(1)
-	}
-
-	// Build title map lazily (only if needed)
-	var titleMap map[string]*Song
 
 	var ordered []*Song
-	for _, t := range titles {
-		var song *Song
-		if strings.HasSuffix(t, ".cho") {
-			// path relative to songs dir
-			path := filepath.Join(*songDir, t)
-			s, err := parseSong(path)
-			if err != nil {
-				fmt.Fprintf(os.Stderr, "warning: cannot read %q: %v\n", t, err)
-				continue
-			}
-			song = s
-		} else {
-			// match by title
-			if titleMap == nil {
-				titleMap, err = loadAllSongs(*songDir) //nolint
-				if err != nil {
-					fmt.Fprintf(os.Stderr, "load songs: %v\n", err)
-					os.Exit(1)
-				}
-			}
-			s, ok := titleMap[strings.ToLower(t)]
-			if !ok {
-				fmt.Fprintf(os.Stderr, "warning: not found: %q\n", t)
-				continue
-			}
-			song = s
+	var missing []error
+	for _, entry := range setlist.Songs {
+		song, err := parseSong(filepath.Join(*songDir, entry))
+		if err != nil {
+			missing = append(missing, fmt.Errorf("%s: cannot read %q: %w", *input, entry, err))
+			continue
 		}
 		ordered = append(ordered, song)
 	}
-
-	if len(ordered) == 0 {
-		fmt.Fprintln(os.Stderr, "no matching songs found")
+	if len(missing) > 0 {
+		fmt.Fprintln(os.Stderr, errors.Join(missing...))
 		os.Exit(1)
 	}
 
@@ -389,6 +384,7 @@ func main() {
 	pdf.AddPage()
 
 	layout := newLayout(pdf)
+	layout.writeHeading(setlist.Title)
 	for _, song := range ordered {
 		layout.writeSong(song)
 	}

@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { allSongs, findSongbook, type SongRef } from '#lib/data.js';
+	import { allSongs, findSetlist, type SongRef } from '#lib/data.js';
 	import { parseQuery, matchesQuery } from '#lib/search.js';
 	import { encodeCollection, decodeCollection, type CollectionSong } from '#lib/collection.js';
 	import { rememberCollection, newCollectionId } from '#lib/saved-collections.js';
@@ -115,11 +115,11 @@
 		} catch {
 			return false;
 		}
-		// The QR of an event songbook is the link to its page.
-		const book = /\/k\/([^/]+)\/?$/.exec(url.pathname);
-		if (book) {
-			if (!findSongbook(book[1])) return false;
-			location.assign(resolve(`k/${book[1]}/`));
+		// The QR of a setlist from scalette/ is the link to its page.
+		const setlist = /\/k\/([^/]+)\/?$/.exec(url.pathname);
+		if (setlist) {
+			if (!findSetlist(setlist[1])) return false;
+			location.assign(resolve(`k/${setlist[1]}/`));
 			return true;
 		}
 		const l = url.searchParams.get('l');
@@ -177,7 +177,7 @@
 
 	<div class="bar receive">
 		<button class="btn" onclick={() => showScanner = true}>📷 Inquadra un QR code</button>
-		<span class="receive-hint">Per ricevere una scaletta o un canzoniere da un altro telefono.</span>
+		<span class="receive-hint">Per ricevere una scaletta da un altro telefono.</span>
 	</div>
 
 	<input class="titolo" placeholder="Titolo (facoltativo)" bind:value={title} />

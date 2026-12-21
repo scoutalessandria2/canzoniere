@@ -1,6 +1,6 @@
 # Canzoniere Alessandria 2 — Architecture
 
-A web-based song management and PDF songbook generation system for Italian scout songs, featuring a visual chord editor, category management, event-specific songbook creation, and an offline-capable reader web app for browsing songs on tablets.
+A web-based song management and PDF songbook generation system for Italian scout songs, featuring a visual chord editor, category management, setlists ("scalette") for events, and an offline-capable reader web app for browsing songs on tablets.
 
 ---
 
@@ -15,12 +15,12 @@ canzoniere/
 │   ├── canti_scout/         # General scout songs
 │   ├── chiesa/              # Church/spiritual songs
 │   └── varie/               # Miscellaneous songs
-├── canzonieri/              # Event-specific songbooks (list files + generated PDFs)
-│   ├── chiusura_2026.txt    # Example: plaintext list of songs for an event
-├── editor/                  # SvelteKit web application for editing songs & managing songbooks
+├── scalette/                # Setlists for events (JSON files + generated PDFs)
+│   ├── chiusura_2026.json   # Example: title and songs of one event
+├── editor/                  # SvelteKit web application for editing songs & managing setlists
 ├── reader/                  # SvelteKit static web app for reading songs (offline, tablet-friendly)
 ├── shared/                  # Library shared by editor and reader (ChordPro, chords, categories, diagrams)
-├── printer/                 # Go CLI tool: converts .txt song lists → PDF
+├── printer/                 # Go CLI tool: prints one setlist → PDF
 ├── chordpro.json            # ChordPro PDF rendering configuration
 ├── Makefile                 # Build & dev scripts (Docker-based ChordPro compilation)
 ├── README.md                # User-facing quickstart
@@ -30,11 +30,11 @@ canzoniere/
 ### Purpose of Each Directory
 
 - **canzoni/**: The core data store. Each song is a `.cho` file in ChordPro format (see §2). Filenames are slugified titles; directory structure mirrors song categories (which appear in the PDF table of contents).
-- **canzonieri/**: Event songbooks. `.txt` files list song paths (relative to `canzoni/`) one per line. The Go tool (`printer/`) reads these lists and generates PDF files with selected songs, chord annotations stripped.
-- **editor/**: Interactive web app (SvelteKit) for creating, editing, and organizing songs and event songbooks.
-- **reader/**: Read-only web app (SvelteKit, fully prerendered) for browsing songs and songbooks with transposition, chord simplification, and search. Deployed to GitHub Pages under `/app/`; works offline via a service worker (see §7).
-- **shared/**: Modules used by both editor and reader: ChordPro parse/serialize, chord helpers, category helpers, guitar chord diagrams (see §6).
-- **printer/**: Standalone Go program that reads a `.txt` manifest and a ChordPro song directory, then renders a text-only PDF.
+- **scalette/**: Setlists. One `<slug>.json` per setlist, `{"title": "…", "songs": ["chiesa/tu_sei.cho", …]}`; `title` is required, songs are paths relative to `canzoni/`. The Go tool (`printer/`) prints each one as a PDF with the title on top and chord annotations stripped.
+- **editor/**: Interactive web app (SvelteKit) for creating, editing, and organizing songs and setlists.
+- **reader/**: Read-only web app (SvelteKit, fully prerendered) for browsing songs and setlists with transposition, chord simplification, and search. Deployed to GitHub Pages under `/app/`; works offline via a service worker (see §7).
+- **shared/**: Modules used by both editor and reader: ChordPro parse/serialize, chord helpers, category helpers, setlist format and validation, guitar chord diagrams (see §6).
+- **printer/**: Standalone Go program that reads a setlist JSON and a ChordPro song directory, then renders a text-only PDF. It serves setlists only; `canzoniere.pdf` comes from ChordPro.
 
 ---
 
@@ -159,7 +159,7 @@ editor/src/
 │   │   └── SongEditor.svelte                  # Parent component: tabs, metadata form, save logic
 │   ├── server/
 │   │   ├── songs.ts                            # CRUD & file I/O for .cho files
-│   │   └── songbooks.ts                        # CRUD for event songbooks (.txt lists)
+│   │   └── setlists.ts                         # CRUD for setlists (scalette/*.json)
 │   ├── assets/
 │   │   └── favicon.svg
 │   └── app.d.ts (implied)
@@ -176,18 +176,17 @@ editor/src/
     ├── new/                                    # Create new song
     │   ├── +page.svelte                        # Wrapper: calls SongEditor
     │   └── +page.server.ts                     # Load categories
-    ├── songbooks/                              # Songbook list & creation
+    ├── setlists/                               # Setlist list & creation
     │   ├── +page.svelte
-    │   ├── +page.server.ts                     # Load songbooks
-    │   ├── [name]/                             # Edit specific songbook
-    │   │   ├── +page.svelte                    # Two-panel UI: entries + song picker
-    │   │   └── +page.server.ts                 # Load songbook entries & all songs
-    │   └── [name]/+server.ts                   # (implied, see API section)
+    │   ├── +page.server.ts                     # Load setlists
+    │   └── [name]/                             # Edit specific setlist
+    │       ├── +page.svelte                    # Title + two-panel UI: entries + song picker
+    │       └── +page.server.ts                 # Load setlist & all songs
     └── api/
         ├── songs/+server.ts                    # GET categories, POST new song
         ├── songs/[category]/[file]/+server.ts  # GET/PUT/PATCH/DELETE song
-        ├── songbooks/+server.ts                # GET songbooks, POST new songbook
-        └── songbooks/[name]/+server.ts         # GET/PUT/DELETE songbook
+        ├── setlists/+server.ts                 # GET setlists, POST new setlist
+        └── setlists/[name]/+server.ts          # GET/PUT/DELETE setlist
 ```
 
 ### Key Components & Their Responsibilities
@@ -330,22 +329,15 @@ let { line = $bindable() }: Props = $props();
 
 **Security**: `safeJoin()` (lines 21–27) prevents path traversal by verifying the resolved path stays within SONGS_DIR.
 
-#### 3.5 `editor/src/lib/server/songbooks.ts` — Songbook CRUD
+#### 3.5 `editor/src/lib/server/setlists.ts` — Setlist CRUD
 
-**Environment**: `SONGBOOKS_DIR` (default `../canzonieri`).
+**Environment**: `SETLISTS_DIR` (default `../scalette`).
 
-**Songbook Format**: Plain text file (`.txt`), one song path per line (relative to `canzoni/`, e.g., `chiesa/alleluia_servire_e.cho`). Lines starting with `#` and empty lines are ignored.
+**Setlist Format**: one JSON file per setlist, `<slug>.json`, with a required `title` and `songs`, the song paths relative to `canzoni/` in order. The format lives in `shared/setlists.ts`: `toSetlist(data, file)` validates a parsed file (errors name the file), `serializeSetlist()` writes it tab-indented. The editor derives the file name from the title with `slugify()` (`editor/src/lib/slug.ts`: lowercase, accents dropped, `_` between words).
 
-**Functions**:
+**Functions**: `listSetlists()` (title, slug and song count, sorted by title), `setlistExists(name)`, `readSetlist(name)`, `writeSetlist(name, setlist)`, `deleteSetlist(name)`. Every path goes through `fileFor(name)`, which rejects a name that `slugify()` could not have produced.
 
-- `listSongbooks()` (lines 22–31): Reads all `.txt` files, counts non-comment entries, sorts by name.
-- `parseEntries(content)` (lines 33–38): Splits by newline, trims, filters empty & comments.
-- `songbookExists(name)` (lines 40–47): Checks if file exists.
-- `readSongbook(name)` (lines 49–51): Returns parsed entries array.
-- `writeSongbook(name, entries)` (lines 53–55): Writes entries as newline-delimited text (no trailing entries, but adds final newline).
-- `deleteSongbook(name)` (lines 57–59): Deletes file.
-
-**Validation**: `fileFor(name)` (lines 17–20) validates name with regex `^[\w-]+$` (alphanumerics, hyphens, underscores).
+The slug is derived from the title once, when the setlist is created (`POST /api/setlists`); renaming the title keeps the file, because the slug is the reader's URL.
 
 #### 3.6 `editor/src/lib/components/ChordProEditor.svelte` — Raw Text Editor
 
@@ -374,8 +366,8 @@ let { line = $bindable() }: Props = $props();
 - **`/c/[category]`**: Category detail, song list with search & actions (delete, move). GET: `+page.server.ts` loads `listSongsByCategory()`.
 - **`/edit/[category]/[file]`**: Edit song. GET: loads song content via `readSong()`.
 - **`/new`**: Create song. GET: loads categories.
-- **`/songbooks`**: Songbook list & creation form. GET: `+page.server.ts` loads `listSongbooks()`.
-- **`/songbooks/[name]`**: Edit songbook. GET: loads songbook entries & `listAllSongs()` for picker.
+- **`/setlists`**: Setlist list & creation form (from the title). GET: `+page.server.ts` loads `listSetlists()`.
+- **`/setlists/[name]`**: Edit setlist (title and songs). GET: loads the setlist & `listAllSongs()` for picker.
 
 #### API Endpoints
 
@@ -385,11 +377,11 @@ let { line = $bindable() }: Props = $props();
 - **`PUT /api/songs/[category]/[file]`**: Update song. Body: `{ content }`.
 - **`PATCH /api/songs/[category]/[file]`**: Move song to new category. Body: `{ category }`.
 - **`DELETE /api/songs/[category]/[file]`**: Delete song.
-- **`GET /api/songbooks`**: Returns `{ songbooks: SongbookListItem[] }`.
-- **`POST /api/songbooks`**: Create songbook. Body: `{ name, entries }`. Returns 201.
-- **`GET /api/songbooks/[name]`**: (Implied) Fetch songbook entries.
-- **`PUT /api/songbooks/[name]`**: Update songbook. Body: `{ entries: string[] }`.
-- **`DELETE /api/songbooks/[name]`**: Delete songbook.
+- **`GET /api/setlists`**: Returns `{ setlists: SetlistListItem[] }`.
+- **`POST /api/setlists`**: Create setlist. Body: `{ title }`; the slug is derived from it. Returns 201 with `{ name }`, 409 if the file exists.
+- **`GET /api/setlists/[name]`**: Fetch setlist. Returns `{ name, title, songs }`.
+- **`PUT /api/setlists/[name]`**: Update setlist. Body: `{ title, songs: string[] }`, checked by `toSetlist()`.
+- **`DELETE /api/setlists/[name]`**: Delete setlist.
 
 ### Running the Editor
 
@@ -399,50 +391,48 @@ npm install
 npm run dev
 ```
 
-Dev server runs at http://localhost:5173 (or next available port). Files are read/written directly to `../canzoni` and `../canzonieri`.
+Dev server runs at http://localhost:5173 (or next available port). Files are read/written directly to `../canzoni` and `../scalette`.
 
 **Environment Variables**:
 
 - `SONGS_DIR`: Override default `../canzoni`.
-- `SONGBOOKS_DIR`: Override default `../canzonieri`.
+- `SETLISTS_DIR`: Override default `../scalette`.
 
 ---
 
-## 4. Event Songbook Management
+## 4. Setlists
 
 ### Workflow
 
-Event songbooks are `.txt` files in `canzonieri/` that define a static list of songs for a specific event (e.g., "apertura_2026", "chiusura_2026").
+Setlists ("scalette") are JSON files in `scalette/` that define a fixed list of songs for an event (e.g. "apertura_2026", "natale"). The temporary set lists built in the reader are a different thing: they live in the URL and on the device (`collection.ts`, `saved-collections.ts`).
 
-**Example: `chiusura_2026.txt`** (9 lines):
+**Example: `natale.json`**:
 
+```json
+{
+	"title": "Messa di Natale",
+	"songs": [
+		"chiesa/rallegriamoci.cho",
+		"chiesa/gloria.cho",
+		"chiesa/tu_scendi_dalle_stelle.cho"
+	]
+}
 ```
-clan/e_la_strada_si_apre.cho
-chiesa/alleluia_servire_e.cho
-chiesa/servo_per_amore.cho
-chiesa/santo_zaire.cho
-chiesa/pace_sia_pace_a_voi.cho
-chiesa/te_al_centro_del_mio_cuore.cho
-chiesa/tu_sei.cho
-chiesa/danza_la_vita.cho
-```
 
-Each line is a path relative to `canzoni/`.
+### Editor UI for Setlists
 
-### Editor UI for Songbooks
+**`/setlists`**: List of all setlists with title, file and song count. Create form: a title, which gives the file name.
 
-**`/songbooks`**: List of all event songbooks (`.txt` files) with song counts. Create new songbook form.
-
-**`/songbooks/[name]`**: Two-panel interface:
+**`/setlists/[name]`**: Title field (required) above a two-panel interface:
 
 1. **Left**: Ordered list of current songs (with move up/down, remove buttons).
 2. **Right**: Available songs searchable by title (click `+` to add).
 
-When saved, the file is written with one path per line, sorted in the order shown.
+When saved, the file is written with the title and the songs in the order shown.
 
 ### PDF Generation via `printer/` Go Tool
 
-The `printer` directory contains a standalone Go program that converts a `.txt` songbook manifest to a PDF.
+The `printer` directory contains a standalone Go program that prints a setlist as a PDF.
 
 ---
 
@@ -450,7 +440,7 @@ The `printer` directory contains a standalone Go program that converts a `.txt` 
 
 ### Purpose
 
-Reads a `.txt` file listing song paths (or titles) and generates a clean, text-only PDF (chords removed) suitable for printing.
+Reads a setlist JSON file and generates a clean, text-only PDF (chords removed) suitable for printing, with the setlist title centred on top of the first page.
 
 ### Build & Invocation
 
@@ -458,13 +448,13 @@ Reads a `.txt` file listing song paths (or titles) and generates a clean, text-o
 cd printer
 go build -o printer .
 cd ..
-./printer/printer -input=canzonieri/my_event.txt -output=canzonieri/my_event.pdf
+./printer/printer -input=scalette/my_event.json -output=scalette/my_event.pdf
 ```
 
 **Flags**:
 
-- `-input` (required): `.txt` manifest file.
-- `-output` (default: `songbook.pdf`): Output PDF path.
+- `-input` (required): setlist JSON file.
+- `-output` (default: `setlist.pdf`): Output PDF path.
 - `-songs` (default: `canzoni`): Directory containing `.cho` files.
 - `-dedup-chorus` (default: false): Replace repeated identical choruses with "Rit.".
 
@@ -522,12 +512,11 @@ Uses `gofpdf` library for PDF generation. Manages two-column layout.
 
 ### Data Flow in `printer/`
 
-1. Load all `.cho` files (if manifest uses titles instead of paths): `loadAllSongs()` builds a title→Song map.
-2. For each entry in manifest:
-   - If path ends with `.cho`: parse the file directly.
-   - Otherwise: look up by title in the pre-loaded map.
+1. `loadSetlist()` reads the JSON and rejects a missing title, an empty song list or an entry that is not a `.cho` path.
+2. Each entry is parsed from the songs directory; any unreadable file stops the tool with every failing entry listed, before writing the PDF.
 3. Apply deduplication (if flag set).
-4. Render to PDF with two-column layout.
+4. `writeHeading()` prints the title across the first page; the two columns start below it.
+5. Render the songs with the two-column layout.
 
 ---
 
@@ -563,7 +552,7 @@ Read-only companion app for browsing the songbook from a tablet or phone (music-
 Same SvelteKit 2 + Svelte 5 (runes) + Vite + TypeScript stack as the editor, with two key differences:
 
 - **`@sveltejs/adapter-static`** with `prerender = true` and `trailingSlash = 'always'` (`reader/src/routes/+layout.ts`): every page is prerendered at build time; no backend.
-- **Build-time data bundling** (`reader/src/lib/data.ts`): `import.meta.glob` with `eager: true` inlines every `canzoni/*/*.cho` and `canzonieri/*.txt` into the JS bundle. The app ships with its data; publishing new songs means rebuilding.
+- **Build-time data bundling** (`reader/src/lib/data.ts`): `import.meta.glob` with `eager: true` inlines every `canzoni/*/*.cho` and `scalette/*.json` into the JS bundle. The app ships with its data; publishing new songs means rebuilding.
 
 `BASE_PATH` (set by CI to `/app`) configures `paths.base` for the GitHub Pages sub-path deployment.
 
@@ -572,16 +561,16 @@ Same SvelteKit 2 + Svelte 5 (runes) + Vite + TypeScript stack as the editor, wit
 ```
 reader/src/
 ├── lib/
-│   ├── data.ts                     # Build-time song/songbook database (import.meta.glob)
+│   ├── data.ts                     # Build-time song/setlist database (import.meta.glob)
 │   ├── prefs.ts                    # localStorage persistence: per-song prefs + global font size
 │   └── components/
 │       └── SongSheet.svelte        # Song renderer: chord row above lyrics, chorus styling
 ├── routes/
 │   ├── +layout.svelte              # App shell (header, layout)
 │   ├── +layout.ts                  # prerender = true, trailingSlash = 'always'
-│   ├── +page.svelte                # Home: search + category & songbook lists
+│   ├── +page.svelte                # Home: search + category & setlist lists
 │   ├── c/[category]/               # Songs in a category
-│   ├── k/[name]/                   # Songbook detail (song list in book order)
+│   ├── k/[name]/                   # Setlist detail (song list in order)
 │   └── s/[category]/[slug]/        # Song page (reading view with controls)
 └── service-worker/index.ts         # Offline precache of the whole app
 ```
@@ -590,13 +579,13 @@ reader/src/
 
 **Data layer** (`reader/src/lib/data.ts`):
 
-- Builds `allSongs` (sorted with `localeCompare(..., 'it')`), `categories` (ordered by `canzoni/.categories.json`, extras appended alphabetically), and `songbooks` (from `canzonieri/*.txt`, `#` lines skipped; entries whose `.cho` no longer exists are collected in `missing`).
+- Builds `allSongs` (sorted with `localeCompare(..., 'it')`), `categories` (ordered by `canzoni/.categories.json`, extras appended alphabetically), and `setlists` (from `scalette/*.json`, checked by `toSetlist()` so a malformed file fails the build; entries whose `.cho` no longer exists are collected in `missing`).
 
 **Song page** (`reader/src/routes/s/[category]/[slug]/+page.svelte`):
 
 - Per-song controls: transpose (±semitones), simplify chords, hide chords, font size (12–26px) — applied on the fly via `simplifyChord()`/`transposeChord()` from `shared/chords.ts`.
 - Preferences persisted per song in `localStorage` (`reader:song:<category>/<slug>`); defaults are not stored. Font size is global (`reader:fontSize`).
-- Songbook reading context: opened with `?from=<songbook>` the page shows prev/next navigation following the book order (query string handled client-side because pages are prerendered).
+- Setlist reading context: opened with `?from=<slug>` the page shows prev/next navigation following the setlist order (query string handled client-side because pages are prerendered).
 - Screen wake lock (`navigator.wakeLock`) keeps the display on while a song is open.
 - "Diagrammi" toggle: a bottom sheet lists the guitar diagrams (`shared/ChordDiagram.svelte`) of the song's unique chords in order of first appearance, computed after simplify/transpose so they match what is displayed.
 
@@ -617,7 +606,7 @@ npm run dev        # dev server with HMR
 npm run build      # static build in build/
 ```
 
-The Vite dev server allows access outside the app root (`fs: { allow: ['..'] }`) because songs, songbooks, and `shared/` live in the repository root.
+The Vite dev server allows access outside the app root (`fs: { allow: ['..'] }`) because songs, setlists, and `shared/` live in the repository root.
 
 ---
 
@@ -682,18 +671,18 @@ Outputs optimized bundle to `build/` (adapter-specific).
 On every push to `main` the workflow:
 
 1. Builds `canzoniere.pdf` via `make build` (Docker + ChordPro).
-2. Builds the `printer` Go tool and one PDF per `canzonieri/*.txt` (with `-dedup-chorus`).
+2. Builds the `printer` Go tool and one PDF per `scalette/*.json` (with `-dedup-chorus`) into `public/scalette/`.
 3. Builds the reader with `BASE_PATH=/app` and copies it to `public/app/`.
-4. Generates a landing `index.html` linking the full PDF, the reader, and the event PDFs, then deploys `public/` to GitHub Pages.
+4. Generates a landing `index.html` linking the full PDF, the reader, and the setlist PDFs (by title), then deploys `public/` to GitHub Pages.
 
 The editor is not deployed: it needs filesystem write access and runs locally only.
 
 ### PDF Builds
 
-**Event Songbooks**:
+**Setlists** (`make setlists` prints them all):
 
 ```bash
-./printer/printer -input=canzonieri/chiusura_2026.txt -output=canzonieri/chiusura_2026.pdf
+./printer/printer -input=scalette/chiusura_2026.json -output=scalette/chiusura_2026.pdf
 ```
 
 **Full Canzoniere**:
@@ -730,25 +719,25 @@ make build   # Uses Docker + ChordPro
    - POSTs/PUTs to `/api/songs/[category]/[file]`.
    - Server writes `.cho` file to disk.
 
-### For Event Songbooks
+### For Setlists
 
-1. **User creates songbook on `/songbooks`**:
-   - POST creates empty `.txt` file.
+1. **User creates a setlist on `/setlists`**:
+   - POST takes the title and creates `<slug>.json` with no songs.
 
-2. **User edits on `/songbooks/[name]`**:
+2. **User edits on `/setlists/[name]`**:
    - Left panel: drag/drop or buttons to reorder songs from current list.
    - Right panel: search all songs, click `+` to add.
-   - Saves: PUT writes `.txt` with one `category/file.cho` per line.
+   - Saves: PUT writes the title and the `category/file.cho` paths in order.
 
 3. **External tool generates PDF**:
-   - Run `./printer/printer -input=canzonieri/event.txt -output=canzonieri/event.pdf`.
-   - Tool reads `.txt`, resolves each path to a `.cho` file, parses songs.
+   - Run `./printer/printer -input=scalette/event.json -output=scalette/event.pdf`.
+   - Tool reads the JSON, resolves each path to a `.cho` file, parses songs.
    - Strips chords, renders text-only 2-column PDF.
 
 ### In the Reader
 
-1. **Build time**: `import.meta.glob` inlines every `.cho` and `.txt`; `data.ts` parses them into `allSongs`, `categories`, `songbooks`.
-2. **User browses**: home search or category/songbook lists → `/s/[category]/[slug]` renders the song with `SongSheet`.
+1. **Build time**: `import.meta.glob` inlines every `.cho` and setlist `.json`; `data.ts` turns them into `allSongs`, `categories`, `setlists`.
+2. **User browses**: home search or category/setlist lists → `/s/[category]/[slug]` renders the song with `SongSheet`.
 3. **User adjusts**: transpose/simplify/hide-chords/font-size are applied client-side and persisted in `localStorage`.
 
 ---
@@ -762,10 +751,11 @@ make build   # Uses Docker + ChordPro
 | `shared/chordpro.ts`                 | 1–149 | Parse/serialize ChordPro format (imported as `@canzoniere/shared/chordpro` by both apps) |
 | `shared/chords.ts`                   | 1–153 | Chord notation, validation, simplification & transposition                                                      |
 | `shared/categories.ts`               | 1–18  | Category labels, sorting & name validation                                                                      |
+| `shared/setlists.ts`                 | 1–30  | Setlist format: validation and serialization                                                                    |
 | `editor/src/lib/slug.ts`             | 1–10  | Title → filename conversion                                                                                     |
 | `editor/src/lib/server/songs.ts`     | 1–113 | Song CRUD & file I/O                                                                                            |
-| `editor/src/lib/server/songbooks.ts` | 1–60  | Songbook CRUD                                                                                                   |
-| `reader/src/lib/data.ts`             | 1–100 | Build-time song/songbook database                                                                               |
+| `editor/src/lib/server/setlists.ts`  | 1–70  | Setlist CRUD                                                                                                    |
+| `reader/src/lib/data.ts`             | 1–110 | Build-time song/setlist database                                                                                |
 | `reader/src/lib/prefs.ts`            | 1–57  | localStorage persistence of reading prefs                                                                       |
 
 ### Components
@@ -785,13 +775,13 @@ make build   # Uses Docker + ChordPro
 | `editor/src/routes/c/[category]/+page.svelte`              | Category detail (song list)                 |
 | `editor/src/routes/edit/[category]/[file]/+page.svelte`    | Song editor                                 |
 | `editor/src/routes/new/+page.svelte`                       | New song form                               |
-| `editor/src/routes/songbooks/+page.svelte`                 | Songbook list                               |
-| `editor/src/routes/songbooks/[name]/+page.svelte`          | Songbook editor (two-panel)                 |
+| `editor/src/routes/setlists/+page.svelte`                  | Setlist list                                |
+| `editor/src/routes/setlists/[name]/+page.svelte`           | Setlist editor (title + two panels)         |
 | `editor/src/routes/api/songs/[category]/[file]/+server.ts` | Song CRUD endpoints                         |
-| `editor/src/routes/api/songbooks/[name]/+server.ts`        | Songbook CRUD endpoints                     |
-| `reader/src/routes/+page.svelte`                           | Reader home (search, categories, songbooks) |
+| `editor/src/routes/api/setlists/[name]/+server.ts`         | Setlist CRUD endpoints                      |
+| `reader/src/routes/+page.svelte`                           | Reader home (search, categories, setlists)  |
 | `reader/src/routes/c/[category]/+page.svelte`              | Reader category page                        |
-| `reader/src/routes/k/[name]/+page.svelte`                  | Reader songbook page                        |
+| `reader/src/routes/k/[name]/+page.svelte`                  | Reader setlist page                         |
 | `reader/src/routes/s/[category]/[slug]/+page.svelte`       | Reader song page (reading controls)         |
 
 ### External Tools
@@ -815,9 +805,9 @@ make build   # Uses Docker + ChordPro
 │  │ / → Home (categories)                                    │   │
 │  │ /c/[cat] → Songs in category                             │   │
 │  │ /edit/[cat]/[file] → Editor (visual + raw)               │   │
-│  │ /songbooks → Event songbooks                             │   │
+│  │ /setlists → Setlists                                     │   │
 │  │ /api/songs/* → CRUD operations                           │   │
-│  │ /api/songbooks/* → Songbook CRUD                         │   │
+│  │ /api/setlists/* → Setlist CRUD                           │   │
 │  └──────────────────────────────────────────────────────────┘   │
 │  Shares shared/ (chordpro, chords, categories) with reader/     │
 └─────────────────────────────────────────────────────────────────┘
@@ -833,9 +823,9 @@ make build   # Uses Docker + ChordPro
          │ │  ├─ canti_scout/*.cho  │
          │ │  └─ varie/*.cho        │
          │ │                        │
-         │ └─ canzonieri/           │
-         │    ├─ event_1.txt        │
-         │    ├─ event_2.txt        │
+         │ └─ scalette/             │
+         │    ├─ event_1.json       │
+         │    ├─ event_2.json       │
          │    ├─ event_1.pdf (built)│
          │    └─ event_2.pdf (built)│
          └──────────────────────────┘
@@ -844,7 +834,7 @@ make build   # Uses Docker + ChordPro
          │  External Tools          │
          │                          │
          │ · printer/ (Go)          │
-         │   Input: .txt manifest   │
+         │   Input: setlist .json   │
          │   Output: PDF (no chords)│
          │                          │
          │ · chordpro (Docker)      │
@@ -856,11 +846,11 @@ make build   # Uses Docker + ChordPro
          │  reader/ (SvelteKit static, GitHub Pages)│
          │                                          │
          │  Build time: bundles canzoni/ +          │
-         │  canzonieri/ via import.meta.glob        │
+         │  scalette/ via import.meta.glob          │
          │                                          │
-         │  / → search + categories + songbooks     │
+         │  / → search + categories + setlists      │
          │  /c/[cat] → songs in category            │
-         │  /k/[name] → songbook detail             │
+         │  /k/[name] → setlist detail              │
          │  /s/[cat]/[slug] → reading view          │
          │    (transpose, simplify, hide chords,    │
          │     font size; prefs in localStorage)    │
@@ -893,8 +883,8 @@ Each `.cho` file's `{tag:...}` directive should match its directory (enforced du
 The Canzoniere system is a complete song management platform designed for Italian scout groups:
 
 - **Editor** (`SvelteKit`): Full-featured web UI for creating, editing, and organizing songs with a visual chord editor.
-- **Reader** (`SvelteKit`, static): Offline-capable web app for browsing songs and songbooks on tablets, with transposition and chord simplification.
+- **Reader** (`SvelteKit`, static): Offline-capable web app for browsing songs and setlists on tablets, with transposition and chord simplification.
 - **Shared library** (`shared/`): Framework-agnostic ChordPro and chord logic used by both apps.
 - **Storage** (filesystem): `.cho` files in ChordPro format, organized by category.
 - **Rendering** (Go + Docker): Two paths: event-specific PDFs via the `printer/` tool (text-only), or a comprehensive annotated canzoniere via the ChordPro CLI.
-- **Extensibility**: All data is text-based; integrations can easily read `.cho` files or `.txt` manifests and generate custom outputs.
+- **Extensibility**: All data is text-based; integrations can easily read `.cho` files or setlist `.json` files and generate custom outputs.

@@ -1,9 +1,10 @@
 // Song database, bundled at build time: every .cho file under canzoni/ and
-// every songbook .txt under canzonieri/ is inlined into the app bundle, so the
+// every setlist .json under scalette/ is inlined into the app bundle, so the
 // reader needs no backend and works offline.
 
 import { parse } from '@canzoniere/shared/chordpro';
 import { categoryLabel, sortCategories } from '@canzoniere/shared/categories';
+import { toSetlist } from '@canzoniere/shared/setlists';
 import categoryOrder from '../../../canzoni/.categories.json';
 
 const rawSongs = import.meta.glob('../../../canzoni/*/*.cho', {
@@ -12,11 +13,10 @@ const rawSongs = import.meta.glob('../../../canzoni/*/*.cho', {
 	eager: true
 }) as Record<string, string>;
 
-const rawBooks = import.meta.glob('../../../canzonieri/*.txt', {
-	query: '?raw',
+const rawSetlists = import.meta.glob('../../../scalette/*.json', {
 	import: 'default',
 	eager: true
-}) as Record<string, string>;
+}) as Record<string, unknown>;
 
 export interface SongRef {
 	category: string;
@@ -34,9 +34,9 @@ export interface CategorySummary {
 	count: number;
 }
 
-export interface Songbook {
-	name: string;
-	label: string;
+export interface Setlist {
+	name: string; // file name without .json, used in URLs
+	title: string;
 	songs: SongRef[];
 	missing: string[]; // entries whose .cho file no longer exists
 }
@@ -91,13 +91,10 @@ export function findSong(category: string, slug: string): SongRef | undefined {
 	return byPath.get(`${category}/${slug}.cho`);
 }
 
-export const songbooks: Songbook[] = Object.entries(rawBooks)
-	.map(([path, content]) => {
-		const name = path.split('/').pop()!.replace(/\.txt$/, '');
-		const entries = content
-			.split(/\r?\n/)
-			.map((l) => l.trim())
-			.filter((l) => l !== '' && !l.startsWith('#'));
+export const setlists: Setlist[] = Object.entries(rawSetlists)
+	.map(([path, data]) => {
+		const file = path.split('/').pop()!;
+		const { title, songs: entries } = toSetlist(data, `scalette/${file}`);
 		const songs: SongRef[] = [];
 		const missing: string[] = [];
 		for (const entry of entries) {
@@ -105,10 +102,10 @@ export const songbooks: Songbook[] = Object.entries(rawBooks)
 			if (song) songs.push(song);
 			else missing.push(entry);
 		}
-		return { name, label: categoryLabel(name), songs, missing };
+		return { name: file.replace(/\.json$/, ''), title, songs, missing };
 	})
 	.sort((a, b) => a.name.localeCompare(b.name, 'it'));
 
-export function findSongbook(name: string): Songbook | undefined {
-	return songbooks.find((b) => b.name === name);
+export function findSetlist(name: string): Setlist | undefined {
+	return setlists.find((s) => s.name === name);
 }

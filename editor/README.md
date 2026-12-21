@@ -1,6 +1,6 @@
 # Editor del Canzoniere
 
-Applicazione web (SvelteKit + Svelte 5) per gestire le canzoni in `canzoni/` e i canzonieri per eventi in `canzonieri/`, con un editor visuale che permette di posizionare gli accordi sul testo senza scrivere a mano la sintassi ChordPro.
+Applicazione web (SvelteKit + Svelte 5) per gestire le canzoni in `canzoni/` e le scalette in `scalette/`, con un editor visuale che permette di posizionare gli accordi sul testo senza scrivere a mano la sintassi ChordPro.
 
 ## Avvio
 
@@ -14,7 +14,7 @@ npm run dev
 
 In alternativa, dalla radice del repository: `make dev`.
 
-L'app legge e scrive direttamente i file `.cho` in `canzoni/` e i file `.txt` in `canzonieri/`.
+L'app legge e scrive direttamente i file `.cho` in `canzoni/` e i file `.json` in `scalette/`.
 
 ## Funzionalità
 
@@ -27,10 +27,10 @@ L'app legge e scrive direttamente i file `.cho` in `canzoni/` e i file `.txt` in
   - **ChordPro** — sorgente grezzo con evidenziazione della sintassi (metadati, accordi, marcatori di ritornello, commenti).
 - **Strumenti accordi** (in entrambe le schede): conversione da notazione inglese a latina (`Am` → `Lam`) e trasposizione di tutti gli accordi di ±1 semitono.
 
-### Canzonieri per eventi
+### Scalette
 
-- Elenco, creazione ed eliminazione dei canzonieri in `canzonieri/`.
-- Modifica di un canzoniere: aggiunta, rimozione e riordino delle canzoni (mostrate per titolo). Il salvataggio scrive il file `.txt` nel formato usato dal tool Go in `printer/` (un percorso `categoria/file.cho` per riga).
+- Elenco, creazione ed eliminazione delle scalette in `scalette/`. Per creare una scaletta basta scriverne il titolo: l'editor ne ricava il nome del file (minuscolo, senza accenti, `_` al posto degli spazi). Il nome del file non cambia più, perché entra anche nell'indirizzo della scaletta nel reader.
+- Modifica di una scaletta: il titolo (obbligatorio) e le canzoni, da aggiungere, togliere e riordinare (mostrate per titolo). Il salvataggio scrive il file `.json` nel formato descritto in [`../printer/README.md`](../printer/README.md).
 
 ## Comandi
 
@@ -44,7 +44,7 @@ L'app legge e scrive direttamente i file `.cho` in `canzoni/` e i file `.txt` in
 
 ## Test
 
-I test end-to-end (Playwright) usano directory temporanee isolate (`e2e/.tmp-songs` e `e2e/.tmp-songbooks`) e non toccano mai i dati reali.
+I test end-to-end (Playwright) usano directory temporanee isolate (`e2e/.tmp-songs` e `e2e/.tmp-setlists`) e non toccano mai i dati reali.
 
 ```bash
 npm test
@@ -52,7 +52,7 @@ npm test
 
 ## Variabili d'ambiente
 
-| Variabile       | Default         | Descrizione                     |
-| --------------- | --------------- | ------------------------------- |
-| `SONGS_DIR`     | `../canzoni`    | Directory dei file `.cho`       |
-| `SONGBOOKS_DIR` | `../canzonieri` | Directory dei canzonieri `.txt` |
+| Variabile      | Default       | Descrizione                                |
+| -------------- | ------------- | ------------------------------------------ |
+| `SONGS_DIR`    | `../canzoni`  | Directory dei file `.cho`                  |
+| `SETLISTS_DIR` | `../scalette` | Directory dei file `.json` delle scalette |

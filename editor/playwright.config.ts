@@ -14,7 +14,7 @@ export default defineConfig({
 		timeout: 120_000,
 		env: {
 			SONGS_DIR: 'e2e/.tmp-songs',
-			SONGBOOKS_DIR: 'e2e/.tmp-songbooks'
+			SETLISTS_DIR: 'e2e/.tmp-setlists'
 		}
 	}
 });
