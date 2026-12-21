@@ -18,10 +18,10 @@
 		"@sveltejs/ts-content-mapper": "^0.2.1",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@types/node": "^26.6.12",
-		"svelte": "^5.62.0",
+		"svelte": "^5.63.0",
 		"svelte-check": "^4.8.1",
 		"typescript": "^7.1.2",
-		"vite": "^8.4.4"
+		"vite": "^8.4.5"
 	},
 	"dependencies": {
 		"@canzoniere/shared": "file:../shared",
