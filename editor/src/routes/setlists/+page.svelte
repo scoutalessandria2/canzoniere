@@ -4,23 +4,24 @@
 
 	let { data } = $props();
 
-	let newName = $state('');
+	let newTitle = $state('');
 	let creating = $state(false);
 	let createError = $state('');
 
 	async function create() {
-		const name = newName.trim().toLowerCase().replace(/\s+/g, '_');
-		if (!name) return;
+		const title = newTitle.trim();
+		if (!title) return;
 		creating = true;
 		createError = '';
 		try {
-			const res = await fetch(resolve(`api/songbooks`), {
+			const res = await fetch(resolve(`api/setlists`), {
 				method: 'POST',
 				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify({ name, entries: [] })
+				body: JSON.stringify({ title })
 			});
 			if (!res.ok) throw new Error((await res.json()).message ?? res.statusText);
-			await goto(resolve(`songbooks/${encodeURIComponent(name)}`));
+			const { name } = await res.json();
+			await goto(resolve(`setlists/${encodeURIComponent(name)}`));
 		} catch(e) {
 			createError = e instanceof Error ? e.message : String(e);
 		} finally {
@@ -28,18 +29,18 @@
 		}
 	}
 
-	async function remove(name: string) {
-		if (!confirm(`Eliminare il canzoniere «${name}»?`)) return;
-		const res = await fetch(resolve(`api/songbooks/${encodeURIComponent(name)}`), { method: 'DELETE' });
+	async function remove(name: string, title: string) {
+		if (!confirm(`Eliminare la scaletta «${title}»?`)) return;
+		const res = await fetch(resolve(`api/setlists/${encodeURIComponent(name)}`), { method: 'DELETE' });
 		if (!res.ok) {
-			alert(`Non ho potuto eliminare il canzoniere «${name}».`);
+			alert(`Non ho potuto eliminare la scaletta «${title}».`);
 			return;
 		}
 		await refreshAll();
 	}
 </script>
 
-<h2>Canzonieri per eventi</h2>
+<h2>Scalette</h2>
 
 <form
 	class="create"
@@ -48,35 +49,36 @@
 		create();
 	}}
 >
-	<input placeholder="Nome del nuovo canzoniere…" bind:value={newName} data-testid="new-songbook-name" />
-	<button class="btn primary" type="submit" disabled={creating} data-testid="new-songbook-create">
+	<input placeholder="Titolo della nuova scaletta…" bind:value={newTitle} data-testid="new-setlist-title" />
+	<button class="btn primary" type="submit" disabled={creating} data-testid="new-setlist-create">
 		Crea
 	</button>
 	{#if createError}<span class="error">{createError}</span>{/if}
 </form>
 
-<table data-testid="songbook-table">
+<table data-testid="setlist-table">
 	<thead>
 		<tr>
-			<th>Nome</th>
+			<th>Titolo</th>
+			<th>File</th>
 			<th>Canzoni</th>
 			<th></th>
 		</tr>
 	</thead>
 	<tbody>
-		{#each data.songbooks as b (b.name)}
-			<tr data-testid="songbook-row">
+		{#each data.setlists as s (s.name)}
+			<tr data-testid="setlist-row">
 				<td>
-					<a
-						href={resolve(`songbooks/${encodeURIComponent(b.name)}`)}
-					>{b.name}</a>
+					<a href={resolve(`setlists/${encodeURIComponent(s.name)}`)}>{s.title}</a>
 				</td>
-
-				<td>{b.count}</td>
-				<td class="actions"><button class="btn danger" onclick={() => remove(b.name)}>Elimina</button></td>
+				<td class="file">{s.name}.json</td>
+				<td>{s.count}</td>
+				<td class="actions">
+					<button class="btn danger" onclick={() => remove(s.name, s.title)}>Elimina</button>
+				</td>
 			</tr>
 		{:else}
-			<tr><td colspan="3" class="empty">Nessun canzoniere</td></tr>
+			<tr><td colspan="4" class="empty">Nessuna scaletta.</td></tr>
 		{/each}
 	</tbody>
 </table>
@@ -131,6 +133,11 @@
 	}
 	td a:hover {
 		text-decoration: underline;
+	}
+	.file {
+		font-family: monospace;
+		font-size: var(--text-md);
+		color: var(--muted);
 	}
 	.actions {
 		text-align: right;

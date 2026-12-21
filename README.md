@@ -7,7 +7,7 @@ L'ultima versione del canzoniere è disponibile qui:
 
 ## 📱 Reader (web app installabile)
 
-Per sfogliare le canzoni (con trasposizione, semplificazione degli accordi e ricerca) c'è una web app statica in [`reader/`](reader/), pubblicata su
+Per sfogliare le canzoni, cercarle, trasportarle e semplificarne gli accordi c'è una web app statica in [`reader/`](reader/), pubblicata su
 **[https://canzoniereal2.alessandriascout.it/app/](https://canzoniereal2.alessandriascout.it/app/)**.
 
 È una PWA: si apre in qualsiasi browser (telefono, tablet o computer) e si può aggiungere alla schermata Home per usarla anche offline.
@@ -24,7 +24,7 @@ cd reader && npm install && npm run dev
 
 ## ✏️ Editor web
 
-Per aggiungere, modificare ed eliminare le canzoni (con un editor visuale degli accordi) e per gestire i canzonieri per eventi è disponibile un'applicazione web in [`editor/`](editor/README.md).
+Per aggiungere, modificare ed eliminare le canzoni (con un editor visuale degli accordi) e per gestire le scalette è disponibile un'applicazione web in [`editor/`](editor/README.md).
 
 ```bash
 cd editor && npm install && npm run dev
@@ -32,13 +32,13 @@ cd editor && npm install && npm run dev
 
 Dettagli e funzionalità: [`editor/README.md`](editor/README.md).
 
-## 🎵 Creare un canzoniere personalizzato
+## 🎵 Stampare una scaletta
 
-Per generare un canzoniere PDF (solo testo) da una lista di canzoni c'è il tool Go in [`printer/`](printer/README.md).
+Le scalette sono i file JSON in `scalette/`: ognuno contiene un titolo e l'elenco delle canzoni. Per stamparne una in PDF (solo testo) c'è il tool Go in [`printer/`](printer/README.md).
 
 ```bash
 cd printer && go build -o printer . && cd ..
-./printer/printer -input=canzonieri/mio_evento.txt -output=canzonieri/mio_evento.pdf
+./printer/printer -input=scalette/mio_evento.json -output=scalette/mio_evento.pdf
 ```
 
-Formato della lista, opzioni e dettagli: [`printer/README.md`](printer/README.md).
+Formato del file, opzioni e dettagli: [`printer/README.md`](printer/README.md).

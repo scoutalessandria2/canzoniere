@@ -10,13 +10,13 @@
 	<h2>Guida all'uso</h2>
 	<p class="intro">
 		Questo editor gestisce due cose: le <strong>canzoni</strong> (testo e accordi di ogni canzone) e
-		i <strong>canzonieri</strong> (le raccolte di canzoni preparate per un evento). Qui sotto trovi
-		le istruzioni per crearli, modificarli ed eliminarli.
+		le <strong>scalette</strong> (gli elenchi di canzoni preparati per un evento). Qui sotto trovi
+		le istruzioni per crearle, modificarle ed eliminarle.
 	</p>
 	<p>
 		Nell'editor online le canzoni che salvi restano in coda su questo dispositivo finché non apri
 		<strong>Invia modifiche</strong> dal menu e le invii. Le voci <strong>Categorie</strong> e
-		<strong>Canzonieri</strong> del menu e i comandi per spostare o eliminare le canzoni ci sono solo
+		<strong>Scalette</strong> del menu e i comandi per spostare o eliminare le canzoni compaiono solo
 		nell'editor in locale.
 	</p>
 
@@ -26,7 +26,7 @@
 		<a href="#editor">Editor della canzone</a>
 		<a href="#accordi">Strumenti per gli accordi</a>
 		<a href="#categorie">Categorie</a>
-		<a href="#canzonieri">Canzonieri</a>
+		<a href="#scalette">Scalette</a>
 	</nav>
 
 	<section id="video">
@@ -167,24 +167,30 @@
 		</dl>
 	</section>
 
-	<section id="canzonieri">
-		<h3>Canzonieri</h3>
+	<section id="scalette">
+		<h3>Scalette</h3>
 		<p>
-			La voce <strong>Canzonieri</strong> del menu apre la pagina in cui gestisci le raccolte. La
-			tabella elenca i
-			canzonieri esistenti con il numero di canzoni di ciascuno.
+			La voce <strong>Scalette</strong> del menu apre la pagina in cui gestisci le scalette. Per
+			ogni scaletta la tabella mostra il titolo, il nome del file e quante canzoni contiene.
 		</p>
 		<dl>
 			<dt>Creare</dt>
 			<dd>
-				Scrivi un nome nel campo in alto e premi <strong>Crea</strong>. Gli spazi vengono sostituiti
-				con <code>_</code> e il nome reso minuscolo.
+				Scrivi il titolo nel campo in alto e premi <strong>Crea</strong>. L'editor ricava il nome
+				del file dal titolo: minuscolo, senza accenti e con <code>_</code> al posto degli spazi. Il nome del
+				file entra anche nell'indirizzo della scaletta nel reader, perciò non cambia più.
 			</dd>
 			<dt>Comporre</dt>
 			<dd>
-				Apri un canzoniere: a sinistra c'è l'elenco delle canzoni incluse; a destra, sotto
-				<strong>Aggiungi canzoni</strong>, ci sono tutte le altre. Clicca su una canzone per aggiungerla; il campo
-				di ricerca filtra l'elenco per titolo.
+				Apri una scaletta: a sinistra c'è l'elenco delle canzoni incluse; a destra, sotto
+				<strong>Aggiungi canzoni</strong>, ci sono tutte le altre. Clicca su una di queste per aggiungerla,
+				oppure cercala per titolo nel campo sopra l'elenco.
+			</dd>
+			<dt>Cambiare il titolo</dt>
+			<dd>
+				Il titolo è obbligatorio: lo modifichi nel campo <strong>Titolo</strong> in alto. Il nome
+				del file resta lo stesso, così la scaletta si apre ancora dai link e dai QR
+				code già condivisi.
 			</dd>
 			<dt>Ordinare e togliere</dt>
 			<dd>
@@ -194,11 +200,11 @@
 			</dd>
 			<dt>Salvare</dt>
 			<dd>
-				Le modifiche al canzoniere non si salvano da sole: premi <strong>Salva</strong> in alto.
+				Le modifiche alla scaletta non si salvano da sole: premi <strong>Salva</strong> in alto.
 			</dd>
 			<dt>Eliminare</dt>
 			<dd>
-				Nella tabella dei canzonieri premi <strong>Elimina</strong> sulla riga; ti viene chiesta
+				Nella tabella delle scalette premi <strong>Elimina</strong> sulla riga; ti viene chiesta
 				conferma.
 			</dd>
 		</dl>

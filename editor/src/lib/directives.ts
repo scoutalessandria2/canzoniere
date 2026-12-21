@@ -109,7 +109,7 @@ const SPECS: DirectiveSpec[] = [
 		kind: 'other',
 		value: 'int',
 		placeholder: '2',
-		description: 'traspone gli accordi di N semitoni nel PDF',
+		description: 'trasporto degli accordi nel PDF, in semitoni (es. 2 o -2)',
 		suggest: true
 	},
 	// the editor writes it from the category on save

@@ -6,7 +6,7 @@
 
 	let { data }: PageProps = $props();
 
-	// The songbook is a prerendered page, so its address is the whole link.
+	// The setlist is a prerendered page, so its address is the whole link.
 	function shareUrl(): string {
 		return `${location.origin}${location.pathname}`;
 	}
@@ -15,21 +15,21 @@
 	let showQr = $state(false);
 
 	async function share() {
-		if ((await shareLink(shareUrl(), data.book.label)) !== 'copied') return;
+		if ((await shareLink(shareUrl(), data.setlist.title)) !== 'copied') return;
 		copied = true;
 		setTimeout(() => copied = false, 2000);
 	}
 </script>
 
-<svelte:head><title>{data.book.label} — Canzoniere Alessandria 2</title></svelte:head>
-<nav><a href="{resolve('/')}">← Canzonieri</a></nav>
-<h1>🗓️ {data.book.label}</h1>
+<svelte:head><title>{data.setlist.title} — Canzoniere Alessandria 2</title></svelte:head>
+<nav><a href="{resolve('/')}">← Canzoniere</a></nav>
+<h1>🗓️ {data.setlist.title}</h1>
 
 <ol class="songs">
-	{#each data.book.songs as song, i (song.category + '/' + song.slug)}
+	{#each data.setlist.songs as song, i (song.category + '/' + song.slug)}
 		<li>
 			<a
-				href={resolve(`s/${song.category}/${song.slug}/?from=${data.book.name}`)}
+				href={resolve(`s/${song.category}/${song.slug}/?from=${data.setlist.name}`)}
 			>
 				<span class="num">{i + 1}.</span>
 				<span class="title">{song.title}</span>
@@ -44,18 +44,18 @@
 	<button class="btn" onclick={() => showQr = true}>⊞ QR code</button>
 </div>
 
-{#if data.book.missing.length > 0}
+{#if data.setlist.missing.length > 0}
 	<p class="missing">
-		Non trovo più queste canzoni: {data.book.missing.join(', ')}
+		Non trovo più queste canzoni: {data.setlist.missing.join(', ')}
 	</p>
 {/if}
 
 {#if showQr}
 	<QrSheet
-		title={data.book.label}
+		title={data.setlist.title}
 		url={shareUrl()}
-		label="QR code del canzoniere"
-		hint="Inquadra il codice con la fotocamera di un altro telefono: lì si apre lo stesso canzoniere."
+		label="QR code della scaletta"
+		hint="Inquadra il codice con la fotocamera di un altro telefono: lì si apre la stessa scaletta."
 		onclose={() => showQr = false}
 	/>
 {/if}

@@ -58,3 +58,44 @@ Rit due
 		}
 	}
 }
+
+func writeFile(t *testing.T, name, content string) string {
+	t.Helper()
+	path := filepath.Join(t.TempDir(), name)
+	if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return path
+}
+
+func TestLoadSetlistReadsTitleAndSongsInOrder(t *testing.T) {
+	path := writeFile(t, "s.json", `{"title": " Messa di Natale ", "songs": ["chiesa/b.cho", "chiesa/a.cho"]}`)
+	s, err := loadSetlist(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if s.Title != "Messa di Natale" {
+		t.Errorf("title = %q", s.Title)
+	}
+	if len(s.Songs) != 2 || s.Songs[0] != "chiesa/b.cho" || s.Songs[1] != "chiesa/a.cho" {
+		t.Errorf("songs = %v", s.Songs)
+	}
+}
+
+func TestLoadSetlistRejectsInvalidFiles(t *testing.T) {
+	cases := map[string]string{
+		"not JSON":      `chiesa/a.cho`,
+		"no title":      `{"songs": ["chiesa/a.cho"]}`,
+		"blank title":   `{"title": "  ", "songs": ["chiesa/a.cho"]}`,
+		"no songs":      `{"title": "T", "songs": []}`,
+		"not a .cho":    `{"title": "T", "songs": ["Tu sei"]}`,
+		"songs not str": `{"title": "T", "songs": [1]}`,
+	}
+	for name, content := range cases {
+		t.Run(name, func(t *testing.T) {
+			if _, err := loadSetlist(writeFile(t, "s.json", content)); err == nil {
+				t.Error("expected an error")
+			}
+		})
+	}
+}

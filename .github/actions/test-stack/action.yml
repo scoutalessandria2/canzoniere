@@ -80,13 +80,13 @@ runs:
       shell: bash
       run: cd printer && go build -o printer .
 
-    - name: Build event songbooks
+    - name: Build setlist PDFs
       shell: bash
       run: |
         shopt -s nullglob
-        for txt in canzonieri/*.txt; do
+        for json in scalette/*.json; do
           ./printer/printer \
-            -input="$txt" \
+            -input="$json" \
             -output="$(mktemp -t canzoniere.XXXXXX).pdf" \
             -songs=canzoni \
             -dedup-chorus

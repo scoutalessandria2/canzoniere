@@ -318,47 +318,56 @@ test('move a song to a different category', async ({ page }) => {
 	expect(fs.readFileSync(back, 'utf-8')).toContain('{tag:Varie}');
 });
 
-test('event songbooks: list, view, create, edit, delete', async ({ page }) => {
-	const TMP_BOOKS = path.resolve('e2e/.tmp-songbooks');
+test('setlists: list, view, create, edit, delete', async ({ page }) => {
+	const TMP_SETLISTS = path.resolve('e2e/.tmp-setlists');
 
-	// list shows the seeded songbook
-	await goto(page, '/songbooks');
-	const seeded = page.getByTestId('songbook-row').filter({ hasText: 'uscita_2026' });
+	// list shows the seeded setlist by its title, with its file and song count
+	await goto(page, '/setlists');
+	const seeded = page.getByTestId('setlist-row').filter({ hasText: 'Uscita di primavera' });
 	await expect(seeded).toHaveCount(1);
+	await expect(seeded).toContainText('uscita_2026.json');
 	await expect(seeded).toContainText('1');
 
 	// view: the entry resolves to the song title
 	await seeded.getByRole('link').click();
-	await expect(page.getByTestId('songbook-entry')).toContainText('Stella del mattino');
+	await expect(page.getByTestId('setlist-title')).toHaveValue('Uscita di primavera');
+	await expect(page.getByTestId('setlist-entry')).toContainText('Stella del mattino');
 
-	// create a new songbook
-	await goto(page, '/songbooks');
-	await page.getByTestId('new-songbook-name').fill('Campo Estivo');
-	await page.getByTestId('new-songbook-create').click();
-	await page.waitForURL('**/songbooks/campo_estivo');
+	// create a new setlist: the file name comes from the title, accents dropped
+	await goto(page, '/setlists');
+	await page.getByTestId('new-setlist-title').fill('Campo Estivo Città');
+	await page.getByTestId('new-setlist-create').click();
+	await page.waitForURL('**/setlists/campo_estivo_citta');
+	await expect(page.getByTestId('setlist-title')).toHaveValue('Campo Estivo Città');
 
-	// add both available songs, reorder, save
+	// add a song, rename, save
 	await page.getByTestId('picker-add').first().click();
-	await page.getByTestId('picker-add').first().click();
-	await expect(page.getByTestId('songbook-entry')).toHaveCount(2);
-	await page.getByTestId('songbook-save').click();
-	await expect(page.getByTestId('songbook-status')).toHaveText('Canzoniere salvato ✓');
+	await expect(page.getByTestId('setlist-entry')).toHaveCount(1);
+	await page.getByTestId('setlist-title').fill('Campo estivo 2026');
+	await page.getByTestId('setlist-save').click();
+	await expect(page.getByTestId('setlist-status')).toHaveText('Scaletta salvata ✓');
 
-	const file = path.join(TMP_BOOKS, 'campo_estivo.txt');
-	const lines = fs.readFileSync(file, 'utf-8').trim().split('\n');
-	expect(lines).toHaveLength(2);
-	for (const l of lines) expect(l).toMatch(/^(clan|reparto|varie)\/.+\.cho$/);
+	const file = path.join(TMP_SETLISTS, 'campo_estivo_citta.json');
+	const saved = JSON.parse(fs.readFileSync(file, 'utf-8'));
+	expect(saved.title).toBe('Campo estivo 2026');
+	expect(saved.songs).toHaveLength(1);
+	for (const s of saved.songs) expect(s).toMatch(/^(clan|reparto|varie)\/.+\.cho$/);
 
-	// remove one entry and save again
+	// an empty title cannot be saved
+	await page.getByTestId('setlist-title').fill('  ');
+	await expect(page.getByTestId('setlist-save')).toBeDisabled();
+	await page.getByTestId('setlist-title').fill('Campo estivo 2026');
+
+	// remove the entry and save again
 	await page.getByTestId('entry-remove').first().click();
-	await page.getByTestId('songbook-save').click();
-	await expect(page.getByTestId('songbook-status')).toHaveText('Canzoniere salvato ✓');
-	expect(fs.readFileSync(file, 'utf-8').trim().split('\n')).toHaveLength(1);
+	await page.getByTestId('setlist-save').click();
+	await expect(page.getByTestId('setlist-status')).toHaveText('Scaletta salvata ✓');
+	expect(JSON.parse(fs.readFileSync(file, 'utf-8')).songs).toHaveLength(0);
 
-	// delete the songbook from the list
-	await goto(page, '/songbooks');
+	// delete the setlist from the list
+	await goto(page, '/setlists');
 	page.on('dialog', (d) => d.accept());
-	const row = page.getByTestId('songbook-row').filter({ hasText: 'campo_estivo' });
+	const row = page.getByTestId('setlist-row').filter({ hasText: 'Campo estivo 2026' });
 	await row.getByRole('button', { name: 'Elimina' }).click();
 	await expect(row).toHaveCount(0);
 	expect(fs.existsSync(file)).toBe(false);

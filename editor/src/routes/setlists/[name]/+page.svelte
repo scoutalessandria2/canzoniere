@@ -4,6 +4,7 @@
 
 	let { data } = $props();
 
+	let title = $state(data.title);
 	let entries = $state([...data.entries]);
 	let filter = $state('');
 	let status = $state('');
@@ -42,19 +43,19 @@
 		saving = true;
 		status = '';
 		try {
-			const res = await fetch(resolve(`api/songbooks/${encodeURIComponent(data.name)}`), {
+			const res = await fetch(resolve(`api/setlists/${encodeURIComponent(data.name)}`), {
 				method: 'PUT',
 				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify({ entries: $state.snapshot(entries) })
+				body: JSON.stringify({ title, songs: $state.snapshot(entries) })
 			});
 			if (!res.ok) {
 				const reason = ((await res.json().catch(() => ({}))) as { message?: string }).message;
 				throw new Error(reason);
 			}
-			status = 'Canzoniere salvato ✓';
+			status = 'Scaletta salvata ✓';
 		} catch (e) {
 			const reason = e instanceof Error ? e.message : '';
-			status = `Non ho potuto salvare il canzoniere.${reason ? ` ${reason}` : ''}`;
+			status = `Non ho potuto salvare la scaletta.${reason ? ` ${reason}` : ''}`;
 		} finally {
 			saving = false;
 		}
@@ -62,25 +63,33 @@
 </script>
 
 <nav class="crumbs">
-	<a href={resolve(`songbooks`)}>Canzonieri</a>
-	/ {data.name}
+	<a href={resolve(`setlists`)}>Scalette</a>
+	/ {data.name}.json
 </nav>
 
 <div class="head">
-	<h2>{data.name}</h2>
-	<span class="status" data-testid="songbook-status">{status}</span>
-	<button class="btn primary" onclick={save} disabled={saving} data-testid="songbook-save">
+	<label class="title-field">
+		<span>Titolo</span>
+		<input
+			bind:value={title}
+			oninput={() => (status = '')}
+			required
+			data-testid="setlist-title"
+		/>
+	</label>
+	<span class="status" data-testid="setlist-status">{status}</span>
+	<button class="btn primary" onclick={save} disabled={saving || !title.trim()} data-testid="setlist-save">
 		Salva
 	</button>
 </div>
 
 <div class="cols">
 	<section class="panel">
-		<h3>Canzoni nel canzoniere ({entries.length})</h3>
-		<ol data-testid="songbook-entries">
+		<h3>Canzoni nella scaletta ({entries.length})</h3>
+		<ol data-testid="setlist-entries">
 			{#each entries as e, i (e)}
 				{@const song = byPath.get(e)}
-				<li data-testid="songbook-entry">
+				<li data-testid="setlist-entry">
 					<span class="title">
 						{#if song}
 							<a
@@ -97,7 +106,7 @@
 						<button onclick={() => move(i, 1)} disabled={i === entries.length - 1} title="Sposta giù">
 							↓
 						</button>
-						<button class="remove" onclick={() => removeAt(i)} title="Togli dal canzoniere" data-testid="entry-remove">
+						<button class="remove" onclick={() => removeAt(i)} title="Togli dalla scaletta" data-testid="entry-remove">
 							✕
 						</button>
 					</span>
@@ -144,9 +153,28 @@
 		gap: var(--space-5);
 		margin-bottom: var(--space-5);
 	}
-	.head h2 {
-		margin: 0;
+	.title-field {
 		flex: 1;
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+		font-size: var(--text-sm);
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: var(--faint);
+	}
+	.title-field input {
+		flex: 1;
+		min-width: 0;
+		padding: var(--space-2) var(--space-4);
+		border: 1px solid var(--control-border);
+		border-radius: var(--radius-sm);
+		background: var(--surface);
+		color: var(--text);
+		font-size: var(--text-2xl);
+		font-weight: 600;
+		text-transform: none;
+		letter-spacing: normal;
 	}
 	.status {
 		font-size: var(--text-md);

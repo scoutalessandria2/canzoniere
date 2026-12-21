@@ -19,7 +19,7 @@
 	// bound in the template, set before onMount runs
 	let video = $state<HTMLVideoElement>()!;
 	let error = $state('');
-	let rejected = $state(false); // last QR was not a songbook link
+	let rejected = $state(false); // last QR was not a setlist link
 
 	onMount(() => {
 		let stream: MediaStream | null = null;
@@ -112,8 +112,8 @@
 		<div class="frame" aria-hidden="true"></div>
 		<p class="hint">
 			{rejected
-				? 'Questo QR code non apre né una scaletta né un canzoniere.'
-				: 'Inquadra il QR code di una scaletta o di un canzoniere.'}
+				? 'Questo non è il QR code di una scaletta.'
+				: 'Inquadra il QR code di una scaletta.'}
 		</p>
 	{/if}
 </div>

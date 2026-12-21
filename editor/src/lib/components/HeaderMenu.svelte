@@ -17,7 +17,7 @@
 		]
 		: [
 			{ href: resolve('/'), icon: '🎵', label: 'Canzoni' },
-			{ href: resolve(`songbooks`), icon: '📚', label: 'Canzonieri' },
+			{ href: resolve(`setlists`), icon: '📚', label: 'Scalette' },
 			{ href: resolve(`categories`), icon: '📁', label: 'Categorie' },
 			{ href: resolve(`help`), icon: '📖', label: 'Guida' }
 		];

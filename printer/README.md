@@ -1,6 +1,6 @@
 # printer
 
-Tool in Go che genera un canzoniere PDF (solo testo, accordi rimossi) a partire da una lista di canzoni. Le canzoni sono i file ChordPro in `canzoni/`; la lista è un file di testo, di norma in `canzonieri/`.
+Tool in Go che stampa in PDF una scaletta di `scalette/`: solo i testi, senza accordi, con il titolo della scaletta in cima alla prima pagina. Le canzoni le legge dai file ChordPro in `canzoni/`. Il PDF del canzoniere completo invece lo crea ChordPro (`make build`).
 
 ## Prerequisiti
 
@@ -14,46 +14,43 @@ go build -o printer .
 cd ..
 ```
 
-## Creare la lista delle canzoni
+## Il file della scaletta
 
-Crea un file di testo (es. `canzonieri/mio_evento.txt`) con una canzone per riga.  
-Puoi usare il percorso relativo del file `.cho` oppure il titolo esatto della canzone:
+Una scaletta è un file JSON in `scalette/`, per esempio `scalette/mio_evento.json`:
 
+```json
+{
+	"title": "Campo estivo 2026",
+	"songs": [
+		"chiesa/alleluia_servire_e.cho",
+		"clan/e_la_strada_si_apre.cho"
+	]
+}
 ```
-# percorso relativo (consigliato)
-chiesa/alleluia_servire_e.cho
-clan/e_la_strada_si_apre.cho
 
-# oppure titolo esatto (case-insensitive)
-Cucciolo d'uomo
-```
+- `title` è obbligatorio ed è il titolo stampato in cima al PDF.
+- `songs` elenca i percorsi dei file `.cho`, relativi a `canzoni/`, nell'ordine in cui compaiono nel PDF.
 
-Le righe che iniziano con `#` sono ignorate. L'ordine delle righe determina l'ordine delle canzoni nel PDF.
+Se il titolo manca, l'elenco è vuoto o un file `.cho` non esiste, il tool si ferma con un errore e non scrive il PDF.
 
-I file `.txt` in `canzonieri/` si possono creare e modificare anche con l'editor web (vedi [`../editor/README.md`](../editor/README.md)).
+Le scalette si creano e si modificano anche con l'editor web (vedi [`../editor/README.md`](../editor/README.md)).
 
 ## Generare il PDF
 
 ```bash
 ./printer/printer \
-  -input=canzonieri/mio_evento.txt \
-  -output=canzonieri/mio_evento.pdf \
+  -input=scalette/mio_evento.json \
+  -output=scalette/mio_evento.pdf \
   -songs=canzoni
 ```
 
-In alternativa, senza compilare il binario: `go run ./printer -input=canzonieri/mio_evento.txt -output=canzonieri/mio_evento.pdf`.
+In alternativa, senza compilare il binario: `go run ./printer -input=scalette/mio_evento.json -output=scalette/mio_evento.pdf`. Per stampare tutte le scalette: `make setlists`.
 
 ### Opzioni
 
 | Flag            | Default          | Descrizione                                           |
 | --------------- | ---------------- | ----------------------------------------------------- |
-| `-input`        | _(obbligatorio)_ | File con la lista delle canzoni                       |
-| `-output`       | `songbook.pdf`   | File PDF di output                                    |
+| `-input`        | _(obbligatorio)_ | File JSON della scaletta                              |
+| `-output`       | `setlist.pdf`    | File PDF di output                                    |
 | `-songs`        | `canzoni`        | Directory contenente i file `.cho`                    |
 | `-dedup-chorus` | `false`          | Sostituisce i ritornelli ripetuti identici con "Rit." |
-
-## Lista delle canzoni disponibili
-
-```bash
-grep -rh "^{title:" canzoni/ | sed 's/{title://;s/}//' | sort
-```

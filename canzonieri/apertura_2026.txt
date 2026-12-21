@@ -1,8 +1,0 @@
-chiesa/tu_sei.cho
-chiesa/gloria.cho
-chiesa/alleluia_delle_lampadine.cho
-chiesa/benedetto_tu_signore.cho
-chiesa/santo_brasiliano.cho
-chiesa/pace_sia_pace_a_voi.cho
-chiesa/laudato_sii_e_per_tutte_le_tue_creature.cho
-chiesa/danza_la_vita.cho

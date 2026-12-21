@@ -7,7 +7,7 @@
 	import { categoryLabel } from '@canzoniere/shared/categories';
 	import { simplifyChord, transposeChord } from '@canzoniere/shared/chords';
 	import ChordDiagram from '@canzoniere/shared/ChordDiagram.svelte';
-	import { findSongbook } from '#lib/data.js';
+	import { findSetlist } from '#lib/data.js';
 	import { decodeCollection, type CollectionSong } from '#lib/collection.js';
 	import { isFavorite, toggleFavorite } from '#lib/favorites.js';
 	import { loadNote, saveNote } from '#lib/notes.js';
@@ -63,7 +63,7 @@
 			: SCROLL_DEFAULT
 	);
 
-	// Reading context: opened from a preset songbook (?from=name) or from an
+	// Reading context: opened from a setlist in scalette/ (?from=name) or from an
 	// ad-hoc shared collection (?l=...&t=...). Either way it gives the song list
 	// for the prev/next pager plus a back link and the query to carry forward.
 	// The query string only exists client-side (pages are prerendered without it).
@@ -78,12 +78,12 @@
 		const params = page.url.searchParams;
 		const name = params.get('from');
 		if (name) {
-			const b = findSongbook(name);
+			const setlist = findSetlist(name);
 
-			if (b) return {
-				songs: b.songs,
-				backHref: resolve(`k/${b.name}/`),
-				backLabel: b.label,
+			if (setlist) return {
+				songs: setlist.songs,
+				backHref: resolve(`k/${setlist.name}/`),
+				backLabel: setlist.title,
 				query: `from=${name}`
 			};
 		}
@@ -613,7 +613,7 @@
 		</div>
 
 		{#if transpose !== 0}
-			<span class="key" title="Trasposizione">{transpose > 0 ? `+${transpose}` : transpose}</span>
+			<span class="key" title="Trasporto in semitoni">{transpose > 0 ? `+${transpose}` : transpose}</span>
 		{/if}
 
 		<button
@@ -624,7 +624,7 @@
 			title="Mentre il testo scorre, trascinalo indietro o tienilo fermo dove la musica si ferma: salvo i tempi solo su questo dispositivo"
 		>⏱ Correggi</button>
 	{:else}
-		<div class="group" aria-label="Trasposizione">
+		<div class="group" aria-label="Trasporto">
 			<button
 				onclick={() => bumpTranspose(-1)}
 				aria-label="Abbassa di un semitono"
@@ -634,7 +634,7 @@
 				class="value"
 				class:active={transpose !== 0}
 				onclick={() => transpose = 0}
-				title="Azzera trasposizione"
+				title="Azzera il trasporto"
 			>{transpose > 0 ? `+${transpose}` : transpose}</button>
 
 			<button
