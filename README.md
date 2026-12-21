@@ -7,7 +7,7 @@ L'ultima versione del canzoniere è disponibile qui:
 
 ## 📱 Reader (web app installabile)
 
-Per sfogliare le canzoni (con trasposizione, semplificazione degli accordi e ricerca) c'è una web app statica in [`reader/`](reader/), pubblicata su
+Per sfogliare le canzoni, cercarle, trasportarle e semplificarne gli accordi c'è una web app statica in [`reader/`](reader/), pubblicata su
 **[https://canzoniereal2.alessandriascout.it/app/](https://canzoniereal2.alessandriascout.it/app/)**.
 
 È una PWA: si apre in qualsiasi browser (telefono, tablet o computer) e si può aggiungere alla schermata Home per usarla anche offline.

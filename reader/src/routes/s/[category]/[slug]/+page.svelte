@@ -613,7 +613,7 @@
 		</div>
 
 		{#if transpose !== 0}
-			<span class="key" title="Trasposizione">{transpose > 0 ? `+${transpose}` : transpose}</span>
+			<span class="key" title="Trasporto in semitoni">{transpose > 0 ? `+${transpose}` : transpose}</span>
 		{/if}
 
 		<button
@@ -624,7 +624,7 @@
 			title="Mentre il testo scorre, trascinalo indietro o tienilo fermo dove la musica si ferma: salvo i tempi solo su questo dispositivo"
 		>⏱ Correggi</button>
 	{:else}
-		<div class="group" aria-label="Trasposizione">
+		<div class="group" aria-label="Trasporto">
 			<button
 				onclick={() => bumpTranspose(-1)}
 				aria-label="Abbassa di un semitono"
@@ -634,7 +634,7 @@
 				class="value"
 				class:active={transpose !== 0}
 				onclick={() => transpose = 0}
-				title="Azzera trasposizione"
+				title="Azzera il trasporto"
 			>{transpose > 0 ? `+${transpose}` : transpose}</button>
 
 			<button

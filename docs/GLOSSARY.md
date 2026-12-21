@@ -27,7 +27,7 @@ Le parole del Canzoniere Alessandria 2. Il nome inglese è quello usato nel codi
 
 | Inglese | Italiano | Descrizione |
 | --- | --- | --- |
-| Transpose | trasposizione | Spostare tutti gli accordi di una canzone in su o in giù di qualche semitono, per cambiarne la tonalità. |
+| Transpose | trasporto | Alzare o abbassare di qualche semitono tutti gli accordi di una canzone, per cambiarne la tonalità. Il verbo è «trasportare». Evita «trasposizione». |
 | Simple chords | accordi semplici | Gli accordi ridotti alla forma maggiore o minore, senza settime, note aggiunte o basso dopo la barra, per chi suona da poco. |
 | Autoscroll | scorrimento automatico | Con «Scorri» la pagina della canzone scorre da sola mentre si suona. |
 | Pause | pausa | Sosta dello scorrimento automatico dopo una riga: la pagina resta ferma per il numero di secondi indicato, da 1 a 60. Non è la pausa musicale. |

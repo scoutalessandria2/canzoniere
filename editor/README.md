@@ -25,7 +25,7 @@ L'app legge e scrive direttamente i file `.cho` in `canzoni/` e i file `.json` i
 - **Editor della canzone**: form dei metadati (titolo, artista, colonne, categoria — il tag è derivato dalla categoria al salvataggio, non si modifica a mano) e due schede sincronizzate:
   - **Editor visuale** — gli accordi sono "pillole" sopra il testo: clic su un carattere per aggiungere un accordo, clic su una pillola per modificarlo o rimuoverlo, trascinamento per spostarlo. Strumenti di riga per modificare il testo (Invio conferma, Esc annulla), aggiungere/eliminare righe, marcatori di ritornello e commenti.
   - **ChordPro** — sorgente grezzo con evidenziazione della sintassi (metadati, accordi, marcatori di ritornello, commenti).
-- **Strumenti accordi** (in entrambe le schede): conversione da notazione inglese a latina (`Am` → `Lam`) e trasposizione di tutti gli accordi di ±1 semitono.
+- **Strumenti accordi** (in entrambe le schede): conversione da notazione anglosassone a latina (`Am` → `Lam`) e trasporto di tutti gli accordi di ±1 semitono.
 
 ### Scalette
 
