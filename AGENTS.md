@@ -2,6 +2,8 @@
 
 Detailed project architecture is described in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+The domain vocabulary, with the English name used in code and the Italian one used in the interface, is in [docs/GLOSSARY.md](docs/GLOSSARY.md): use those words, and add a row when a new concept appears.
+
 ## Repository layout
 
 - `canzoni/<category>/*.cho` — the songs, in ChordPro format. Categories are the directories under `canzoni/`; they are managed from the editor (create/rename/delete) and the historical set is `branco`, `canti_scout`, `chiesa`, `clan`, `reparto`, `varie`. Every song carries a `{tag:...}` directive that mirrors its category label (e.g. `canti_scout` → `{tag:Canti scout}`); the PDF table of contents groups songs by this tag. A song can also carry free-form search tags, one `{x_tag:...}` directive per tag (e.g. `{x_tag:omelia}`), edited from the song metadata form and searchable in the reader as `#omelia`. A song can also carry autoscroll pauses, one `{x_pause:N}` line right after the line the reader's scroll holds on for N seconds (1–60); the PDF tools ignore them.
